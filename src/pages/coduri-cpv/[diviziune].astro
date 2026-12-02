@@ -1,0 +1,138 @@
+---
+/* =========================================================
+   O pagină pentru fiecare diviziune CPV (ex. /coduri-cpv/33/),
+   cu toate codurile ei. Fiecare cod are ancoră (#cpv-<cod>),
+   ca descrierile de produs să trimită direct la el.
+   ========================================================= */
+import "../../styles/global.css";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import {
+  coduriDiviziune,
+  diviziuniCpv,
+  produseDupaCpv,
+} from "../../lib/cpv.js";
+
+export function getStaticPaths() {
+  const toate = diviziuniCpv();
+  return toate.map((diviziune, i) => ({
+    params: { diviziune: diviziune.prefix },
+    props: { diviziune, anterioara: toate[i - 1], urmatoare: toate[i + 1] },
+  }));
+}
+
+const { diviziune, anterioara, urmatoare } = Astro.props;
+const coduri = coduriDiviziune(diviziune.prefix);
+const produse = await produseDupaCpv();
+
+const siteUrl = "https://robena.ro";
+const pageUrl = `${siteUrl}/coduri-cpv/${diviziune.prefix}/`;
+const seoTitle = `Coduri CPV ${diviziune.prefix} – ${diviziune.denumire}`;
+const seoDescriptionCompleta =
+  `Toate cele ${diviziune.numar} coduri CPV din diviziunea ${diviziune.cod} (${diviziune.denumire}), cu denumirea oficială în română.`;
+const seoDescription =
+  seoDescriptionCompleta.length > 158
+    ? `Toate cele ${diviziune.numar} coduri CPV din diviziunea ${diviziune.cod}, cu denumirea oficială în română: ${diviziune.denumire}`.slice(0, 155).replace(/\s+\S*$/, "") + "…"
+    : seoDescriptionCompleta;
+
+const indentare = ["", "pl-4", "pl-8", "pl-12", "pl-16", "pl-20", "pl-24"];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Acasă", item: siteUrl },
+    { "@type": "ListItem", position: 2, name: "Coduri CPV", item: `${siteUrl}/coduri-cpv/` },
+    { "@type": "ListItem", position: 3, name: `Diviziunea ${diviziune.prefix}`, item: pageUrl },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{seoTitle}</title>
+    <meta name="description" content={seoDescription} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={pageUrl} />
+    <link rel="icon" type="image/png" href="/favicon.png?v=2" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ro_RO" />
+    <meta property="og:site_name" content="ROBENA TRADING" />
+    <meta property="og:title" content={seoTitle} />
+    <meta property="og:description" content={seoDescription} />
+    <meta property="og:url" content={pageUrl} />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+    <style>
+      .rand-cpv:target { background: #fef9c3; }
+      .rand-cpv { scroll-margin-top: 7rem; }
+    </style>
+  </head>
+
+  <body class="bg-slate-50 text-slate-900">
+    <Header />
+
+    <main class="mx-auto max-w-5xl px-6 py-12">
+      <nav class="mb-8 text-sm text-slate-600" aria-label="Navigare">
+        <a href="/" class="hover:text-blue-700">Acasă</a>
+        <span class="mx-2">/</span>
+        <a href="/coduri-cpv/" class="hover:text-blue-700">Coduri CPV</a>
+        <span class="mx-2">/</span>
+        <span class="font-semibold text-slate-900">Diviziunea {diviziune.prefix}</span>
+      </nav>
+
+      <h1 class="text-2xl font-bold tracking-tight md:text-4xl">
+        Coduri CPV {diviziune.cod} – {diviziune.denumire}
+      </h1>
+
+      <p class="mt-4 leading-7 text-slate-700">
+        Lista completă a celor {diviziune.numar} coduri CPV din diviziunea {diviziune.prefix},
+        cu denumirea oficială în limba română. Codurile marcate cu
+        <span class="rounded bg-blue-50 px-1.5 py-0.5 text-sm font-semibold text-blue-700">ROBENA</span>
+        au produse disponibile la noi.
+        <a href="/coduri-cpv/" class="text-blue-700 hover:underline">Ce este un cod CPV?</a>
+      </p>
+
+      <ol class="mt-8 divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white">
+        {coduri.map(({ cod, denumire, nivel }) => {
+          const produseCod = produse.get(cod) ?? [];
+          return (
+            <li id={`cpv-${cod}`} class="rand-cpv px-4 py-2.5 md:px-6">
+              <div class={indentare[Math.min(nivel, 6)]}>
+                <span class={`font-mono ${nivel === 0 ? "font-bold" : "font-semibold"} text-slate-900`}>{cod}</span>
+                <span class={nivel <= 1 ? "font-semibold text-slate-900" : "text-slate-700"}> – {denumire}</span>
+                {produseCod.length > 0 && (
+                  <p class="mt-1 text-sm text-slate-600">
+                    <span class="mr-1 rounded bg-blue-50 px-1.5 py-0.5 text-xs font-semibold text-blue-700">ROBENA</span>
+                    {produseCod.map((p, i) => (
+                      <>{i > 0 && ", "}<a href={p.url} class="hover:text-blue-700 hover:underline">{p.nume}</a></>
+                    ))}
+                  </p>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+
+      <nav class="mt-10 flex flex-wrap justify-between gap-4 text-sm font-semibold" aria-label="Alte diviziuni">
+        {anterioara ? (
+          <a href={`/coduri-cpv/${anterioara.prefix}/`} class="text-blue-700 hover:underline">← Diviziunea {anterioara.prefix}</a>
+        ) : <span />}
+        <a href="/coduri-cpv/" class="text-blue-700 hover:underline">Toate diviziunile CPV</a>
+        {urmatoare ? (
+          <a href={`/coduri-cpv/${urmatoare.prefix}/`} class="text-blue-700 hover:underline">Diviziunea {urmatoare.prefix} →</a>
+        ) : <span />}
+      </nav>
+
+      <p class="mt-10 text-xs text-slate-500">
+        Sursa: Vocabularul comun privind achizițiile publice (CPV), Regulamentul (CE) nr. 213/2008.
+        Lista are scop informativ.
+      </p>
+    </main>
+
+    <Footer />
+  </body>
+</html>

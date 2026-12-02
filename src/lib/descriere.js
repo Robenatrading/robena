@@ -21,10 +21,13 @@ function escapeHtml(value) {
 }
 
 function formatareInline(text) {
-  return escapeHtml(text).replace(
-    /\*\*(.+?)\*\*/g,
-    "<strong>$1</strong>"
-  );
+  return escapeHtml(text)
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    // Codurile CPV (ex. 33195100-4) duc la pagina /coduri-cpv/<diviziune>/
+    .replace(
+      /\b((\d{2})\d{6}-\d)\b/g,
+      '<a href="/coduri-cpv/$2/#cpv-$1">$1</a>'
+    );
 }
 
 function esteRandDeLista(rand) {

@@ -1,0 +1,144 @@
+---
+/* =========================================================
+   Pagina „Coduri CPV”: ce sunt, lista celor 45 de diviziuni
+   și codurile CPV ale produselor ROBENA. Legătura e discretă,
+   în subsol (Footer.astro).
+   ========================================================= */
+import "../../styles/global.css";
+import Header from "../../components/Header.astro";
+import SeapSection from "../../components/SeapSection.astro";
+import Footer from "../../components/Footer.astro";
+import {
+  adresaCpv,
+  denumireCpv,
+  diviziuniCpv,
+  numarTotalCpv,
+  produseDupaCpv,
+} from "../../lib/cpv.js";
+
+const siteUrl = "https://robena.ro";
+const pageUrl = `${siteUrl}/coduri-cpv/`;
+const totalAfisat = numarTotalCpv.toLocaleString("ro-RO");
+const seoTitle = "Coduri CPV – lista completă în română | ROBENA TRADING";
+const seoDescription =
+  `Lista completă a codurilor CPV (${totalAfisat} coduri) cu denumirea în română, pe diviziuni, plus codurile CPV ale produselor medicale ROBENA TRADING.`;
+
+const diviziuni = diviziuniCpv();
+const produse = await produseDupaCpv();
+const coduriRobena = [...produse.keys()].sort();
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  url: pageUrl,
+  name: seoTitle,
+  description: seoDescription,
+  inLanguage: "ro-RO",
+  isPartOf: { "@type": "WebSite", "@id": `${siteUrl}/#website`, url: siteUrl },
+};
+---
+
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{seoTitle}</title>
+    <meta name="description" content={seoDescription} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={pageUrl} />
+    <link rel="icon" type="image/png" href="/favicon.png?v=2" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ro_RO" />
+    <meta property="og:site_name" content="ROBENA TRADING" />
+    <meta property="og:title" content={seoTitle} />
+    <meta property="og:description" content={seoDescription} />
+    <meta property="og:url" content={pageUrl} />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+  </head>
+
+  <body class="bg-slate-50 text-slate-900">
+    <Header />
+
+    <main class="mx-auto max-w-5xl px-6 py-12">
+      <nav class="mb-8 text-sm text-slate-600" aria-label="Navigare">
+        <a href="/" class="hover:text-blue-700">Acasă</a>
+        <span class="mx-2">/</span>
+        <span class="font-semibold text-slate-900">Coduri CPV</span>
+      </nav>
+
+      <h1 class="text-3xl font-bold tracking-tight md:text-4xl">
+        Coduri CPV – lista completă în limba română
+      </h1>
+
+      <div class="mt-6 space-y-4 leading-7 text-slate-700">
+        <p>
+          <strong>CPV</strong> (Common Procurement Vocabulary – Vocabularul comun privind
+          achizițiile publice) este sistemul de coduri folosit în toată Uniunea Europeană
+          pentru a descrie produsele, lucrările și serviciile din achizițiile publice. În
+          România, codurile CPV se folosesc în SEAP / SICAP, în anunțuri, caiete de sarcini și
+          cataloage de produse.
+        </p>
+        <p>
+          Un cod CPV are 8 cifre și o cifră de control după cratimă (de exemplu
+          <a href={adresaCpv("33195100-4")} class="text-blue-700 hover:underline">33195100-4 – Monitoare</a>).
+          Primele două cifre arată diviziunea, iar fiecare cifră următoare restrânge
+          domeniul: grupă, clasă, categorie. Lista de mai jos conține toate cele
+          {totalAfisat} de coduri din Regulamentul (CE) nr. 213/2008, cu denumirea oficială în română.
+        </p>
+      </div>
+
+      {coduriRobena.length > 0 && (
+        <section class="mt-12 rounded-2xl border border-slate-200 bg-white p-6 md:p-8">
+          <h2 class="text-2xl font-bold">Codurile CPV ale produselor ROBENA TRADING</h2>
+          <p class="mt-3 text-slate-700">
+            Produsele noastre pentru spitale, clinici și instituții, grupate după codul CPV.
+            Pentru oferte în SEAP sau achiziții directe,
+            <a href="/contact/" class="text-blue-700 hover:underline">solicitați ofertă</a>.
+          </p>
+          <dl class="mt-6 divide-y divide-slate-100">
+            {coduriRobena.map((cod) => (
+              <div class="py-3 md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-6">
+                <dt>
+                  <a href={adresaCpv(cod)} class="font-mono font-semibold text-blue-700 hover:underline">{cod}</a>
+                  <span class="text-slate-700"> – {denumireCpv(cod)}</span>
+                </dt>
+                <dd class="mt-1 text-sm text-slate-600 md:mt-0">
+                  {produse.get(cod).map((p, i) => (
+                    <>{i > 0 && ", "}<a href={p.url} class="hover:text-blue-700 hover:underline">{p.nume}</a></>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      <section class="mt-12">
+        <h2 class="text-2xl font-bold">Toate diviziunile CPV</h2>
+        <ul class="mt-6 grid gap-3 md:grid-cols-2">
+          {diviziuni.map((d) => (
+            <li>
+              <a
+                href={`/coduri-cpv/${d.prefix}/`}
+                class="block h-full rounded-xl border border-slate-200 bg-white p-4 transition hover:border-blue-300 hover:shadow"
+              >
+                <span class="font-mono font-semibold text-blue-700">{d.cod}</span>
+                <span class="mt-1 block text-slate-800">{d.denumire}</span>
+                <span class="mt-1 block text-xs text-slate-500">{d.numar} coduri</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <p class="mt-10 text-xs text-slate-500">
+        Sursa: Vocabularul comun privind achizițiile publice (CPV), Regulamentul (CE) nr. 213/2008,
+        publicat de Uniunea Europeană. Lista are scop informativ.
+      </p>
+    </main>
+
+    <SeapSection />
+    <Footer />
+  </body>
+</html>

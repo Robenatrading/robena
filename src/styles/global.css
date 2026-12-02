@@ -49,3 +49,13 @@ body {
   color: #0f172a;
   font-weight: 600;
 }
+
+/* Codurile CPV din descriere duc la pagina /coduri-cpv/ */
+.descriere-produs a {
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.descriere-produs a:hover {
+  text-decoration: underline;
+}
