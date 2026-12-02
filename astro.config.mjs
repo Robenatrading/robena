@@ -33,7 +33,8 @@ export default defineConfig({
       filter: (page) =>
         !page.includes("/admin") &&
         !page.includes("/test-supabase") &&
-        !page.endsWith("/produs/")
+        !page.endsWith("/produs/") &&
+        !page.endsWith("/cautare/")
     }),
   ],
 });

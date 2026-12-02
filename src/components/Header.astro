@@ -254,7 +254,8 @@ const categorii = await categoriiSite();
           id="camp-cautare-produse"
           type="search"
           autocomplete="off"
-          placeholder="Scrie unul sau mai multe cuvinte..."
+          placeholder="Caută produse… (ex. pat, pătură, tensiometru)"
+          enterkeyhint="search"
           class="w-full rounded-xl border border-slate-300 py-4 pl-12 pr-14 text-base outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
         />
 
@@ -293,56 +294,24 @@ const categorii = await categoriiSite();
 </header>
 
 <script>
-  // Supabase se încarcă doar când cineva folosește căutarea,
-  // nu la fiecare deschidere de pagină (pagini mai rapide pe telefon).
+  /* ---------------------------------------------------------
+     Căutarea din lupă. Logica de potrivire (greșeli de tastare,
+     fără diacritice, plural) e în src/lib/cautare.js.
+     - în timp ce scrii: primele rezultate, sub câmp;
+     - Enter: pagina /cautare/?q=… cu toate rezultatele,
+       apoi restul produselor.
+     --------------------------------------------------------- */
+  import { cauta, incarcaProduse } from "../lib/cautare.js";
 
-  const butonCautare =
-    document.querySelector("#buton-cautare-produse");
-
-  const panouCautare =
-    document.querySelector("#panou-cautare-produse");
-
-  const campCautare =
-    document.querySelector("#camp-cautare-produse");
-
-  const inchideCautare =
-    document.querySelector("#inchide-cautare-produse");
-
-  const rezultateCautare =
-    document.querySelector("#rezultate-cautare-produse");
-
-  const mesajCautare =
-    document.querySelector("#mesaj-cautare-produse");
+  const butonCautare = document.querySelector("#buton-cautare-produse");
+  const panouCautare = document.querySelector("#panou-cautare-produse");
+  const campCautare = document.querySelector("#camp-cautare-produse");
+  const inchideCautare = document.querySelector("#inchide-cautare-produse");
+  const rezultateCautare = document.querySelector("#rezultate-cautare-produse");
+  const mesajCautare = document.querySelector("#mesaj-cautare-produse");
 
   let timerCautare;
-  let toateProdusele = null;
-
-  /*
-    Aceste cuvinte sunt ignorate la căutare.
-
-    Exemplu:
-    "pat de examinare"
-    devine:
-    ["pat", "examinare"]
-  */
-  const cuvinteIgnorate = new Set([
-    "de",
-    "din",
-    "pentru",
-    "cu",
-    "si",
-    "sau",
-    "la",
-    "in",
-    "pe",
-    "un",
-    "o",
-    "al",
-    "ale",
-    "a",
-    "lui",
-    "lor",
-  ]);
+  let numarCautare = 0;
 
   function escapeHtml(value) {
     return String(value ?? "")
@@ -353,161 +322,24 @@ const categorii = await categoriiSite();
       .replaceAll("'", "&#039;");
   }
 
-  /*
-    Transformă:
-    "Masă medicală"
-    în:
-    "masa medicala"
-  */
-  function eliminaDiacritice(text) {
-    return String(text ?? "")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .trim();
-  }
-
-  /*
-    Separă textul introdus în cuvinte individuale.
-
-    Exemplu:
-    "pat examinare medicala"
-    devine:
-    ["pat", "examinare", "medicala"]
-  */
-  function extrageCuvinteCautare(text) {
-    return eliminaDiacritice(text)
-      .split(/[^a-z0-9]+/)
-      .map((cuvant) => cuvant.trim())
-      .filter(
-        (cuvant) =>
-          cuvant.length >= 2 &&
-          !cuvinteIgnorate.has(cuvant)
-      );
-  }
-
-  /*
-    Verifică dacă un cuvânt introdus se potrivește
-    cu numele produsului.
-
-    Acceptă:
-    - cuvânt complet;
-    - început de cuvânt;
-    - fragment de minimum 3 litere.
-
-    Exemplu:
-    "exam"
-    găsește:
-    "examinare"
-  */
-  function cuvantSePotriveste(
-    cuvantCautat,
-    numeNormalizat
-  ) {
-    const cuvinteProdus =
-      numeNormalizat.split(/[^a-z0-9]+/);
-
-    return cuvinteProdus.some(
-      (cuvantProdus) => {
-        if (cuvantProdus === cuvantCautat) {
-          return true;
-        }
-
-        if (
-          cuvantProdus.startsWith(cuvantCautat)
-        ) {
-          return true;
-        }
-
-        if (
-          cuvantCautat.length >= 3 &&
-          cuvantProdus.includes(cuvantCautat)
-        ) {
-          return true;
-        }
-
-        return false;
-      }
-    );
-  }
-
-  /*
-    Calculează ordinea rezultatelor.
-
-    Produsele cu potriviri mai exacte
-    apar primele.
-  */
-  function calculeazaScor(
-    numeProdus,
-    cuvinteCautate
-  ) {
-    const numeNormalizat =
-      eliminaDiacritice(numeProdus);
-
-    const cuvinteProdus =
-      numeNormalizat.split(/[^a-z0-9]+/);
-
-    let scor = 0;
-
-    for (const cuvantCautat of cuvinteCautate) {
-      if (
-        cuvinteProdus.includes(cuvantCautat)
-      ) {
-        scor += 20;
-        continue;
-      }
-
-      if (
-        cuvinteProdus.some(
-          (cuvantProdus) =>
-            cuvantProdus.startsWith(
-              cuvantCautat
-            )
-        )
-      ) {
-        scor += 10;
-        continue;
-      }
-
-      if (
-        cuvantCautat.length >= 3 &&
-        numeNormalizat.includes(
-          cuvantCautat
-        )
-      ) {
-        scor += 5;
-      }
-    }
-
-    return scor;
+  function adresaRezultate(text) {
+    return `/cautare/?q=${encodeURIComponent(text.trim())}`;
   }
 
   function deschidePanoulCautare() {
     panouCautare.classList.remove("hidden");
-
-    butonCautare.setAttribute(
-      "aria-expanded",
-      "true"
-    );
-
-    setTimeout(() => {
-      campCautare.focus();
-    }, 50);
+    butonCautare.setAttribute("aria-expanded", "true");
+    setTimeout(() => campCautare.focus(), 50);
+    // datele se descarcă din timp, ca primele rezultate să apară imediat
+    incarcaProduse().catch(() => {});
   }
 
   function inchidePanoulCautare() {
     panouCautare.classList.add("hidden");
-
-    butonCautare.setAttribute(
-      "aria-expanded",
-      "false"
-    );
-
+    butonCautare.setAttribute("aria-expanded", "false");
     campCautare.value = "";
-
     rezultateCautare.innerHTML = "";
     rezultateCautare.classList.add("hidden");
-
     mesajCautare.textContent = "";
     mesajCautare.classList.add("hidden");
   }
@@ -515,254 +347,94 @@ const categorii = await categoriiSite();
   function afiseazaMesaj(text) {
     rezultateCautare.innerHTML = "";
     rezultateCautare.classList.add("hidden");
-
     mesajCautare.textContent = text;
     mesajCautare.classList.remove("hidden");
   }
 
-  function afiseazaRezultate(produse) {
+  function randProdus(produs) {
+    const nume = escapeHtml(produs.n);
+    const imagine = escapeHtml(produs.i);
+    return `
+      <a href="${escapeHtml(produs.u)}" class="flex items-center gap-4 border-b border-slate-100 px-4 py-3 transition hover:bg-slate-50">
+        <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-slate-50">
+          ${imagine ? `<img src="${imagine}" alt="${nume}" class="h-full w-full object-contain" loading="lazy" />` : ""}
+        </div>
+        <div class="min-w-0">
+          <p class="font-semibold text-slate-900">${nume}</p>
+          <p class="mt-1 text-sm text-slate-500">${escapeHtml(produs.c)}</p>
+        </div>
+      </a>`;
+  }
+
+  function afiseazaRezultate(produse, text, titlu) {
     mesajCautare.textContent = "";
     mesajCautare.classList.add("hidden");
 
-    rezultateCautare.innerHTML = produse
-      .map((produs) => {
-        const nume =
-          escapeHtml(produs.nume);
-
-        const imagine =
-          escapeHtml(produs.imagine ?? "");
-
-        const slug =
-          encodeURIComponent(
-            produs.slug ?? ""
-          );
-
-        return `
-          <a
-            href="/produs/?slug=${slug}"
-            class="flex items-center gap-4 border-b border-slate-100 px-4 py-3 transition last:border-b-0 hover:bg-slate-50"
-          >
-            <div
-              class="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-slate-50"
-            >
-              ${
-                imagine
-                  ? `
-                    <img
-                      src="${imagine}"
-                      alt="${nume}"
-                      class="h-full w-full object-contain"
-                    />
-                  `
-                  : `
-                    <span class="text-xs text-slate-400">
-                      Fără imagine
-                    </span>
-                  `
-              }
-            </div>
-
-            <div class="min-w-0">
-              <p class="font-semibold text-slate-900">
-                ${nume}
-              </p>
-
-              <p class="mt-1 text-sm text-blue-700">
-                Vezi produsul →
-              </p>
-            </div>
-          </a>
-        `;
-      })
-      .join("");
-
-    rezultateCautare.classList.remove(
-      "hidden"
-    );
+    rezultateCautare.innerHTML = `
+      ${titlu ? `<p class="border-b border-slate-100 bg-slate-50 px-4 py-3 text-sm text-slate-600">${escapeHtml(titlu)}</p>` : ""}
+      ${produse.map(randProdus).join("")}
+      <a href="${adresaRezultate(text)}" class="block px-4 py-3 text-center text-sm font-semibold text-blue-700 hover:bg-slate-50">
+        Vezi toate rezultatele (Enter) →
+      </a>`;
+    rezultateCautare.classList.remove("hidden");
   }
 
-  async function incarcaToateProdusele() {
-    if (toateProdusele) {
-      return toateProdusele;
-    }
+  async function cautaProduse(text) {
+    const numar = ++numarCautare;
 
-    const { supabase } = await import("../lib/supabase.js");
-
-    const { data: produse, error } =
-      await supabase
-        .from("produse")
-        .select(
-          "id, nume, slug, imagine"
-        )
-        .order("nume", {
-          ascending: true,
-        });
-
-    if (error) {
-      throw error;
-    }
-
-    toateProdusele = produse ?? [];
-
-    return toateProdusele;
-  }
-
-  async function cautaProduse(textCautat) {
-    const cuvinteCautate =
-      extrageCuvinteCautare(
-        textCautat
-      );
-
-    if (cuvinteCautate.length === 0) {
-      rezultateCautare.innerHTML = "";
-      rezultateCautare.classList.add(
-        "hidden"
-      );
-
-      mesajCautare.textContent =
-        "Scrie cel puțin două litere.";
-
-      mesajCautare.classList.remove(
-        "hidden"
-      );
-
+    if (!text.trim()) {
+      afiseazaMesaj("Scrie numele produsului căutat.");
       return;
     }
 
-    afiseazaMesaj(
-      "Se caută produsele..."
-    );
-
     try {
-      const produse =
-        await incarcaToateProdusele();
+      const produse = await incarcaProduse();
+      if (numar !== numarCautare) return; // între timp s-a scris altceva
 
-      const produseGasite = produse
-        .map((produs) => {
-          const numeNormalizat =
-            eliminaDiacritice(
-              produs.nume
-            );
+      const { cuvinte, potrivite, altele } = cauta(produse, text);
 
-          /*
-            Toate cuvintele importante introduse
-            trebuie să existe în numele produsului.
-
-            Exemplu:
-            "pat examinare"
-            găsește:
-            "Pat de examinare medicală"
-          */
-          const toateCuvinteleSePotrivesc =
-            cuvinteCautate.every(
-              (cuvantCautat) =>
-                cuvantSePotriveste(
-                  cuvantCautat,
-                  numeNormalizat
-                )
-            );
-
-          return {
-            ...produs,
-            sePotriveste:
-              toateCuvinteleSePotrivesc,
-            scor: calculeazaScor(
-              produs.nume,
-              cuvinteCautate
-            ),
-          };
-        })
-        .filter(
-          (produs) =>
-            produs.sePotriveste
-        )
-        .sort((a, b) => {
-          if (b.scor !== a.scor) {
-            return b.scor - a.scor;
-          }
-
-          return a.nume.localeCompare(
-            b.nume,
-            "ro"
-          );
-        })
-        .slice(0, 10);
-
-      if (
-        produseGasite.length === 0
-      ) {
-        afiseazaMesaj(
-          "Nu a fost găsit niciun produs."
+      if (!cuvinte.length) {
+        afiseazaMesaj("Scrie cel puțin două litere.");
+      } else if (potrivite.length) {
+        afiseazaRezultate(potrivite.slice(0, 8), text);
+      } else {
+        afiseazaRezultate(
+          altele.slice(0, 5),
+          text,
+          `Nu am găsit exact „${text.trim()}”. Poate căutați:`
         );
-
-        return;
       }
-
-      afiseazaRezultate(
-        produseGasite
-      );
     } catch (error) {
-      console.error(
-        "Eroare la căutarea produselor:",
-        error
-      );
-
-      afiseazaMesaj(
-        "Produsele nu au putut fi căutate."
-      );
+      console.error("Eroare la căutarea produselor:", error);
+      afiseazaMesaj("Produsele nu au putut fi căutate. Apăsați Enter pentru pagina de căutare.");
     }
   }
 
-  butonCautare.addEventListener(
-    "click",
-    () => {
-      const esteDeschis =
-        !panouCautare.classList.contains(
-          "hidden"
-        );
+  butonCautare.addEventListener("click", () => {
+    if (panouCautare.classList.contains("hidden")) deschidePanoulCautare();
+    else inchidePanoulCautare();
+  });
 
-      if (esteDeschis) {
-        inchidePanoulCautare();
-      } else {
-        deschidePanoulCautare();
-      }
+  inchideCautare.addEventListener("click", inchidePanoulCautare);
+
+  campCautare.addEventListener("input", () => {
+    clearTimeout(timerCautare);
+    timerCautare = setTimeout(() => cautaProduse(campCautare.value), 150);
+  });
+
+  // Enter → pagina cu toate rezultatele
+  campCautare.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && campCautare.value.trim()) {
+      event.preventDefault();
+      window.location.href = adresaRezultate(campCautare.value);
     }
-  );
+  });
 
-  inchideCautare.addEventListener(
-    "click",
-    inchidePanoulCautare
-  );
-
-  campCautare.addEventListener(
-    "input",
-    () => {
-      clearTimeout(timerCautare);
-
-      timerCautare = setTimeout(
-        () => {
-          cautaProduse(
-            campCautare.value
-          );
-        },
-        200
-      );
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !panouCautare.classList.contains("hidden")) {
+      inchidePanoulCautare();
     }
-  );
-
-  document.addEventListener(
-    "keydown",
-    (event) => {
-      if (
-        event.key === "Escape" &&
-        !panouCautare.classList.contains(
-          "hidden"
-        )
-      ) {
-        inchidePanoulCautare();
-      }
-    }
-  );
+  });
 
   /* ---------------------------------------------------------
      Meniul pentru telefon și tabletă (butonul cu 3 linii)
