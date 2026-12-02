@@ -33,7 +33,7 @@
 - 9 nov. 2026: meniul de categorii e alfabetic (`categoriiSite.js`); meniu nou pentru telefon/tabletă (buton cu 3 linii, sub 1024 px) în `Header.astro`.
 - Build-ul local (`astro build`) e blocat de Windows (Application Control blochează binarul nativ Astro); se verifică pe site după publicare.
 
-- 2 dec. 2026: coduri CPV adăugate ca ultim rând în descrierea fiecărui produs (226), format „Cod CPV: <cod> – <denumire>” sau „Coduri CPV: …; …”, alese de mine pe tip de produs. Pagina /coduri-cpv/ (ce este CPV + 45 de diviziuni + codurile produselor ROBENA) și /coduri-cpv/<diviziune>/ cu toate cele 9.454 de coduri (sursa oficială UE, , ); link discret în subsol; codurile din descrieri devin legături (). Copie înainte: . La produse noi: adaugă tu rândul „Cod CPV: …” la final în descriere.
+- 2 dec. 2026: coduri CPV adăugate ca ultim rând în descrierea fiecărui produs (226), format „Cod CPV: <cod> – <denumire>” sau „Coduri CPV: …; …”, alese de mine pe tip de produs. Pagina /coduri-cpv/ (ce este CPV + 45 de diviziuni + codurile produselor ROBENA) și /coduri-cpv/<diviziune>/ cu toate cele 9.454 de coduri (sursa oficială UE; date în `src/data/cpv.json`, funcții în `src/lib/cpv.js`); link discret în subsol; codurile din descrieri devin legături (`src/lib/descriere.js`). Copie înainte: `backup/backup-produse-2026-12-02.json`. La produse noi: adaugă tu rândul „Cod CPV: …” la final în descriere.
 - Supabase: Robert are mai multe conturi; proiectul e pe contul cu organizația „ROBENA TRADING” („Robenatrading's Project”). Editorul SQL avertizează fals „UPDATE without WHERE” la texte lungi pe mai multe rânduri.
 
 ## Ce mai e de făcut
