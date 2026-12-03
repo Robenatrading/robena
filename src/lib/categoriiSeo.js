@@ -81,6 +81,36 @@ export const categoriiSeo = {
     intro:
       "Instrumentar chirurgical din oțel inoxidabil pentru spitale, clinici, cabinete și centre de recuperare: foarfece chirurgicale, pense anatomice și hemostatice, port-ace, ciocane pentru reflexe, truse de mică chirurgie și cutii din inox pentru păstrarea instrumentarului.",
   },
+  diagnostic: {
+    descriere:
+      "Aparate de diagnostic: tensiometre, stetoscoape, otoscoape, oftalmoscoape, dermatoscoape, termometre, pulsoximetre și truse de diagnostic.",
+    intro:
+      "Instrumente și aparate de diagnostic pentru cabinete medicale, spitale, ambulanțe și școli: tensiometre manuale și electronice, stetoscoape, otoscoape, oftalmoscoape și truse de diagnostic, dermatoscoape, termometre, pulsoximetre, ciocane de reflexe, diapazoane și optotipuri. Recomandăm modelul potrivit pentru fiecare specialitate și pentru volumul de lucru al cabinetului.",
+  },
+  "cantare-medicale": {
+    descriere:
+      "Cântare medicale: cântare de persoane cu taliometru, cântare pentru bebeluși, cântare pentru scaun cu rotile și analizoare de compoziție corporală.",
+    intro:
+      "Cântare medicale pentru cabinete, spitale, maternități, centre de nutriție și săli de sport: cântare de persoane mecanice și electronice, cu sau fără taliometru, cântare pentru nou-născuți și sugari, cântare cu platformă pentru scaun cu rotile, cântare pentru pat, taliometre și analizoare de compoziție corporală.",
+  },
+  "analizoare-teste-rapide": {
+    descriere:
+      "Analizoare și teste rapide: glucometre, analizoare de hemoglobină, colesterol și INR, teste rapide și consumabile pentru determinări la patul pacientului.",
+    intro:
+      "Analizoare portabile și teste rapide pentru cabinete medicale, farmacii, laboratoare și unități de urgență: glucometre și teste de glicemie, analizoare pentru hemoglobină, profil lipidic și INR, teste rapide de diagnostic și consumabilele aferente, pentru rezultate în câteva minute, direct la patul pacientului.",
+  },
+  "recuperare-mobilitate": {
+    descriere:
+      "Recuperare și mobilitate: scaune cu rotile, cadre de mers, cârje, bastoane, rolatoare, orteze și aparate pentru fizioterapie și recuperare.",
+    intro:
+      "Produse pentru recuperare medicală și mobilitate, pentru spitale, centre de recuperare, cămine și îngrijire la domiciliu: scaune cu rotile manuale și electrice, cadre de mers, rolatoare, cârje și bastoane, orteze și dispozitive de imobilizare, aparate de electroterapie și fizioterapie, accesorii pentru baie și pentru transferul pacientului.",
+  },
+  "lampi-medicale": {
+    descriere:
+      "Lămpi medicale: lămpi de examinare, lămpi de operație, lămpi frontale, lămpi cu lupă și lămpi UV pentru dezinfecția aerului.",
+    intro:
+      "Lămpi medicale pentru cabinete, săli de tratament și blocuri operatorii: lămpi de examinare cu LED pe stativ sau de perete, lămpi chirurgicale de plafon și mobile, lămpi frontale pentru examinare, lămpi cu lupă pentru dermatologie și estetică și lămpi cu ultraviolete pentru dezinfecția aerului și a suprafețelor.",
+  },
 };
 
 export function seoCategorie(categorie) {
