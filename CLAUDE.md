@@ -37,7 +37,10 @@
 - Supabase: Robert are mai multe conturi; proiectul e pe contul cu organizația „ROBENA TRADING” („Robenatrading's Project”). Editorul SQL avertizează fals „UPDATE without WHERE” la texte lungi pe mai multe rânduri.
 - 2 dec. 2026: căutare nouă. Logica în `src/lib/cautare.js` (fără diacritice, dar „pături” ≠ „paturi” când se scriu diacritice; singular/plural; greșeli de tastare; coduri CPV). Datele vin din `/cautare-produse.json` (generat la publicare, `src/pages/cautare-produse.json.js`), lupa nu mai cere Supabase. Enter în lupă → `/cautare/?q=…` (noindex, scos din sitemap): întâi produsele potrivite, apoi toate celelalte. Testare locală: motorul se poate rula cu node pe produsele descărcate din Supabase (build-ul Astro local tot nu merge).
 
+- 3 dec. 2026: 125 de produse noi (paturi de spital, pătuțuri și paturi pediatrice, canapele de consultație și tratament, saltele, masă de operație, sistem de cântărire), preluate de la un furnizor partener (Robert are acordul lui). **Numele furnizorului nu se scrie nicăieri** (texte, fișiere, commit-uri, notițe). Ordine 254–378; texte originale, fără mărci/coduri de model; fiecare pat are scris tipul acționării (electric / mecanic / hidraulic), numărul exact de funcții și de motoare sau manivele. Categorii: Mobilier medical (111), Echipamente (9: saltele antiescară, sistem de cântărire), Textile (5: saltele din spumă). 27 de paturi au doar fotografii în cameră (nedecupate). „Canapea portabilă de consultație și masaj cu 4 secțiuni” e adăugată **inactivă, fără poză** (singura poză avea filigranul furnizorului) — se activează când avem o poză curată. Copie înainte: `backup/backup-produse-2026-12-03.json`.
+
 ## Ce mai e de făcut
+- Poză curată pentru „Canapea portabilă de consultație și masaj cu 4 secțiuni” (inactivă până atunci).
 - Lipsesc pozele Gemini pentru: categoriile Aparatură medicală, Consumabile, Echipamente, Instrumentar chirurgical, Mobilier medical, Sterilizare (format orizontal 3:2) și grilele de produse vechi P02, P04, P06, P08, P10, P12, P14:
   - P02: scaun transport pacienți, scaun WC, aspirator chirurgical, defibrilator AED
   - P04: bureți curățenie, folie stretch, lavete, mănuși
