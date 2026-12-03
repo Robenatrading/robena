@@ -97,7 +97,7 @@ import "../styles/global.css";
     </main>
 
     <script>
-      import { supabase } from "../lib/supabase.js";
+      import { supabase, toateRandurile } from "../lib/supabase.js";
 
       const loading =
         document.querySelector("#loading");
@@ -234,21 +234,13 @@ import "../styles/global.css";
         const {
           data: produse,
           error: produseError,
-        } = await supabase
-          .from("produse")
-          .select(
-            `
-              id,
-              nume,
-              slug,
-              descriere,
-              imagine,
-              ordine,
-              categorie_id
-            `
-          )
-          .order("categorie_id")
-          .order("ordine");
+        } = await toateRandurile(() =>
+          supabase
+            .from("produse")
+            .select("id, nume, slug, descriere, imagine, ordine, categorie_id")
+            .order("categorie_id")
+            .order("ordine")
+        );
 
         if (produseError) {
           showMessage(

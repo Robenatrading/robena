@@ -7,7 +7,7 @@
    Paginile /coduri-cpv/ și /coduri-cpv/<diviziune>/ o afișează.
    ========================================================= */
 import lista from "../data/cpv.json";
-import { supabase } from "./supabase.js";
+import { supabase, toateRandurile } from "./supabase.js";
 
 const denumiri = new Map(lista);
 
@@ -65,7 +65,9 @@ let promisiuneProduse;
 
 export function produseDupaCpv() {
   promisiuneProduse ??= Promise.all([
-    supabase.from("produse").select("nume, slug, descriere, categorie_id, ordine").order("ordine"),
+    toateRandurile(() =>
+      supabase.from("produse").select("id, nume, slug, descriere, categorie_id, ordine").order("ordine")
+    ),
     supabase.from("categorii").select("id, slug"),
   ]).then(([produse, categorii]) => {
     if (produse.error) throw new Error(`Produsele nu au putut fi încărcate: ${produse.error.message}`);

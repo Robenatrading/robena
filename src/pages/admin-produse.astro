@@ -125,7 +125,7 @@ import "../styles/global.css";
     </main>
 
 <script>
-  import { supabase } from "../lib/supabase.js";
+  import { supabase, toateRandurile } from "../lib/supabase.js";
   import { comprimaImagine } from "../lib/comprimaImagine.js";
 
   const loading = document.querySelector("#loading");
@@ -162,10 +162,9 @@ import "../styles/global.css";
     butonOptimizare.disabled = true;
     scrieStare("Se încarcă lista de produse...");
 
-    const { data: produse, error } = await supabase
-      .from("produse")
-      .select("id, nume, imagine")
-      .order("id", { ascending: true });
+    const { data: produse, error } = await toateRandurile(() =>
+      supabase.from("produse").select("id, nume, imagine")
+    );
 
     if (error) {
       scrieStare("Eroare la încărcarea produselor: " + error.message);

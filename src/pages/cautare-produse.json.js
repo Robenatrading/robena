@@ -6,16 +6,18 @@
    n = nume, u = adresa, i = poza, c = categoria,
    d = cuvinte din descriere, p = coduri CPV.
    ========================================================= */
-import { supabase } from "../lib/supabase.js";
+import { supabase, toateRandurile } from "../lib/supabase.js";
 import { imagineRapida } from "../lib/imagini.js";
 import { normalizeaza } from "../lib/cautare.js";
 
 export async function GET() {
   const [produse, categorii] = await Promise.all([
-    supabase
-      .from("produse")
-      .select("nume, slug, imagine, descriere, categorie_id, ordine")
-      .order("ordine", { ascending: true }),
+    toateRandurile(() =>
+      supabase
+        .from("produse")
+        .select("id, nume, slug, imagine, descriere, categorie_id, ordine")
+        .order("ordine", { ascending: true })
+    ),
     supabase.from("categorii").select("id, nume, slug"),
   ]);
 

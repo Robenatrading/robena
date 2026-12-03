@@ -147,7 +147,7 @@ import "../styles/global.css";
     </main>
 
     <script>
-      import { supabase } from "../lib/supabase.js";
+      import { supabase, toateRandurile } from "../lib/supabase.js";
       import { comprimaImagine } from "../lib/comprimaImagine.js";
 
       const loading = document.querySelector("#loading");
@@ -210,7 +210,7 @@ import "../styles/global.css";
       async function incarca() {
         const [{ data: cats, error: e1 }, { data: produse, error: e2 }] = await Promise.all([
           supabase.from("categorii").select("id, nume, slug, imagine, ordine").order("ordine"),
-          supabase.from("produse").select("id, categorie_id"),
+          toateRandurile(() => supabase.from("produse").select("id, categorie_id")),
         ]);
 
         if (e1 || e2) {
