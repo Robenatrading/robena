@@ -1,8 +1,30 @@
 ---
 import { categoriiSite } from "../lib/categoriiSite.js";
+import { VERSIUNE } from "../lib/versiune.js";
 
 const categorii = await categoriiSite();
 ---
+
+<!-- Dacă browserul arată o pagină veche din cache, o înlocuiește
+     singur cu varianta nouă (vezi src/lib/versiune.js). -->
+<script is:inline define:vars={{ versiunePagina: VERSIUNE }}>
+  (async () => {
+    try {
+      const raspuns = await fetch("/versiune.json?t=" + Date.now(), { cache: "no-store" });
+      if (!raspuns.ok) return;
+      const { v } = await raspuns.json();
+      if (!v || v === versiunePagina) return;
+      // o singură reîncărcare pe versiune, ca să nu intre în buclă
+      const cheie = "robena-versiune-" + v;
+      if (sessionStorage.getItem(cheie)) return;
+      sessionStorage.setItem(cheie, "1");
+      await fetch(location.href, { cache: "reload" }); // pune pagina nouă în cache
+      location.reload();
+    } catch (eroare) {
+      // fără internet sau altă problemă: rămâne pagina curentă
+    }
+  })();
+</script>
 
 <header
   class="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur"

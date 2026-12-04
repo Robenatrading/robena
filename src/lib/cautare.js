@@ -294,7 +294,7 @@ export function cauta(produsePregatite, text) {
 let promisiuneDate;
 
 export function incarcaProduse() {
-  promisiuneDate ??= fetch("/cautare-produse.json")
+  promisiuneDate ??= fetch("/cautare-produse.json", { cache: "no-cache" }) // mereu lista cea nouă
     .then((raspuns) => {
       if (!raspuns.ok) throw new Error(`HTTP ${raspuns.status}`);
       return raspuns.json();
