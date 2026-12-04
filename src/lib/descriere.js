@@ -134,6 +134,23 @@ export function descriereText(text, numeProdus = "") {
 }
 
 /**
+ * Text pentru cardul de produs din pagina categoriei.
+ * Pe ecran se văd oricum doar 3 rânduri (line-clamp-3), așa că trimitem
+ * doar începutul descrierii (~240 caractere, tăiat la cuvânt), ca pagina
+ * categoriei să rămână ușoară. Descrierea completă e pe pagina produsului.
+ */
+export function descriereCard(text, numeProdus = "", max = 240) {
+  const simplu = descriereText(text, numeProdus);
+
+  if (simplu.length <= max) return simplu;
+
+  const taiat = simplu.slice(0, max);
+  const finalCuvant = taiat.lastIndexOf(" ");
+
+  return `${taiat.slice(0, finalCuvant > 0 ? finalCuvant : max).replace(/[,;:–-]\s*$/, "")}…`;
+}
+
+/**
  * Text pentru meta description: maximum ~155 caractere,
  * tăiat la final de propoziție sau de cuvânt, nu în mijlocul lui.
  */
