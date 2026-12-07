@@ -46,6 +46,16 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
+      # Pentru IndexNow (Bing): scriptul de anunțare și lista de pagini
+      # de dinainte de publicare, ca să anunțăm doar ce s-a schimbat.
+      - name: Pregătește IndexNow
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+
+      - name: Salvează lista de pagini de dinainte
+        run: curl -sf "https://robena.ro/indexnow-pagini.json?t=$(date +%s)" -o "$RUNNER_TEMP/pagini-vechi.json" || echo "{}" > "$RUNNER_TEMP/pagini-vechi.json"
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
@@ -75,3 +85,9 @@ jobs:
             --data '{"purge_everything":true}')
           echo "$raspuns"
           echo "$raspuns" | grep -q '"success":true' || { echo "Golirea cache-ului a eșuat"; exit 1; }
+
+      # Anunță Bing (IndexNow) despre paginile noi sau modificate, ca produsele
+      # noi să apară repede în Bing, ChatGPT, Copilot și DuckDuckGo.
+      # Nu are nevoie de secrete; dacă nu merge, publicarea nu e afectată.
+      - name: Anunță Bing (IndexNow)
+        run: node scripts/indexnow.mjs "$RUNNER_TEMP/pagini-vechi.json" "${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
