@@ -46,6 +46,8 @@
 
 - 4 dec. 2026: în pagina categoriei, sub fiecare produs se trimit doar ~240 de caractere din descriere (`descriereCard` din `src/lib/descriere.js`; pe ecran se văd oricum 3 rânduri). Mobilier medical: 822 KB → 580 KB. Toate produsele erau și înainte în pagină; „doar 39 de produse” venea de la unelte care citesc doar începutul paginii. Descrierea completă rămâne pe pagina produsului.
 
+- 7 dec. 2026: erori Google Search Console. 404: `/produse/mobilier-birou`, `/produse/mobilier-medical/masa-instrumentar-inox`, `/produse/mobilier-medical/noptiera-medicala` (pagini vechi) → redirecționări în `astro.config.mjs`; poza combinezonului tip 4/5/6 avea alt nume de fișier decât în baza de date (redenumită). `/cdn-cgi/l/email-protection` (Cloudflare ascunde e-mailul; Robert vrea să rămână ascuns) → `Disallow: /cdn-cgi/` în robots.txt. Adminul rămâne blocat în robots.txt (intenționat). Butonul „Solicită ofertă” duce acum la `/contact/#produs=…` (nu `?produs=`), ca Google să nu mai vadă sute de adrese de contact „alternative”; contactul citește ambele forme. Normale, nu se repară: redirecționări www/http, paginile vechi „alte-produse” (noindex / dublură), 3 produse „accesate – neindexate” (decizia Google).
+
 ## Ce mai e de făcut
 - Poză curată pentru „Canapea portabilă de consultație și masaj cu 4 secțiuni” (inactivă până atunci).
 - Lipsesc pozele Gemini pentru: categoriile Aparatură medicală, Consumabile, Echipamente, Instrumentar chirurgical, Mobilier medical, Sterilizare (format orizontal 3:2) și grilele de produse vechi P02, P04, P06, P08, P10, P12, P14:

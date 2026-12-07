@@ -259,11 +259,17 @@ import Footer from "../components/Footer.astro";
       const ENDPOINT_SUPABASE =
         "https://lagxckawyhfsmmfnnbcv.supabase.co/functions/v1/trimite-solicitare";
 
+      // Produsul vine după „#” (/contact/#produs=...), ca Google să nu vadă
+      // câte o adresă separată de contact pentru fiecare produs.
+      // Adresele vechi cu „?produs=” merg în continuare.
       const params =
         new URLSearchParams(window.location.search);
 
+      const paramsHash =
+        new URLSearchParams(window.location.hash.slice(1));
+
       const produsDinLink =
-        params.get("produs")?.trim() || "";
+        (paramsHash.get("produs") || params.get("produs") || "").trim();
 
       const formular =
         document.querySelector("#formular-contact");

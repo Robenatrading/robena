@@ -6,6 +6,7 @@ Disallow: /admin-adauga-produs
 Disallow: /admin-lista-produse
 Disallow: /admin-editeaza-produs
 Disallow: /admin-categorii
+Disallow: /cdn-cgi/
 
 User-agent: OAI-SearchBot
 Allow: /
@@ -15,6 +16,7 @@ Disallow: /admin-adauga-produs
 Disallow: /admin-lista-produse
 Disallow: /admin-editeaza-produs
 Disallow: /admin-categorii
+Disallow: /cdn-cgi/
 
 User-agent: Google-Extended
 Allow: /
@@ -24,6 +26,7 @@ Disallow: /admin-adauga-produs
 Disallow: /admin-lista-produse
 Disallow: /admin-editeaza-produs
 Disallow: /admin-categorii
+Disallow: /cdn-cgi/
 
 User-agent: PerplexityBot
 Allow: /
@@ -33,5 +36,6 @@ Disallow: /admin-adauga-produs
 Disallow: /admin-lista-produse
 Disallow: /admin-editeaza-produs
 Disallow: /admin-categorii
+Disallow: /cdn-cgi/
 
 Sitemap: https://robena.ro/sitemap-index.xml

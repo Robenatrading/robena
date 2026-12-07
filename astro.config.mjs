@@ -22,6 +22,14 @@ export default defineConfig({
       "/produse/echipamente/scaun-wc-robena-trading/",
     "/produse/alte-produse/sac-transport-cadavre-robena-trading":
       "/produse/consumabile/sac-transport-cadavre-robena-trading/",
+
+    // Pagini din prima variantă a site-ului (șterse), încă știute de Google:
+    // duc la produsul care le-a luat locul, ca să nu apară erori 404.
+    "/produse/mobilier-medical/masa-instrumentar-inox":
+      "/produse/mobilier-medical/masa-instrumentar-inox-robena-trading/",
+    "/produse/mobilier-medical/noptiera-medicala":
+      "/produse/mobilier-medical/noptiera-abs/",
+    "/produse/mobilier-birou": "/produse/mobilier-de-birou/",
   },
 
   vite: {
@@ -32,7 +40,6 @@ export default defineConfig({
     sitemap({
       filter: (page) =>
         !page.includes("/admin") &&
-        !page.includes("/test-supabase") &&
         !page.endsWith("/produs/") &&
         !page.endsWith("/cautare/")
     }),
