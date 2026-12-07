@@ -52,18 +52,24 @@ try {
   if (lista.length === 0) process.exit(0);
 
   // 3. Trimitem lista la IndexNow (o singură cerere ajunge la toate motoarele participante).
-  const raspuns = await fetch("https://api.indexnow.org/indexnow", {
-    method: "POST",
-    headers: { "Content-Type": "application/json; charset=utf-8" },
-    body: JSON.stringify({
-      host: HOST,
-      key: CHEIE,
-      keyLocation: `${SITE}/${CHEIE}.txt`,
-      urlList: lista,
-    }),
-  });
-  console.log(`IndexNow a răspuns: ${raspuns.status} ${await raspuns.text()}`);
-  if (raspuns.status >= 400) console.log("::warning::IndexNow a refuzat lista (vezi răspunsul de mai sus).");
+  //    Uneori Bing răspunde temporar 403 („SiteVerificationNotCompleted”)
+  //    sau 429 (prea multe cereri): mai încercăm de câteva ori, cu pauză.
+  for (let incercare = 1; incercare <= 5; incercare++) {
+    const raspuns = await fetch("https://api.indexnow.org/indexnow", {
+      method: "POST",
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+      body: JSON.stringify({
+        host: HOST,
+        key: CHEIE,
+        keyLocation: `${SITE}/${CHEIE}.txt`,
+        urlList: lista,
+      }),
+    });
+    console.log(`IndexNow a răspuns (încercarea ${incercare}): ${raspuns.status} ${await raspuns.text()}`);
+    if (raspuns.status < 400) break;
+    if (incercare === 5) console.log("::warning::IndexNow a refuzat lista (vezi răspunsurile de mai sus).");
+    else await pauza(60000);
+  }
 } catch (eroare) {
   console.log(`::warning::IndexNow: ${eroare.message}`);
 }
