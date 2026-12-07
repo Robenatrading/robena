@@ -117,6 +117,60 @@ export const categoriiSeo = {
     intro:
       "Lămpi medicale pentru cabinete, săli de tratament și blocuri operatorii: lămpi de examinare cu LED pe stativ sau de perete, lămpi chirurgicale de plafon și mobile, lămpi frontale pentru examinare, lămpi cu lupă pentru dermatologie și estetică și lămpi cu ultraviolete pentru dezinfecția aerului și a suprafețelor.",
   },
+  "kinetoterapie": {
+    descriere:
+      "Kinetoterapie: spaliere, saltele de gimnastică, mingi, gantere, benzi elastice, biciclete și aparate de reabilitare pentru membre.",
+    intro:
+      "Echipamente de kinetoterapie pentru centre de recuperare, cabinete de fizioterapie, spitale și săli de gimnastică medicală: spaliere și accesorii, canapele de kinetoterapie, saltele și covoare de exerciții, mingi medicinale și de gimnastică, gantere, benzi și tuburi elastice, flexoare palmare, aparate de reabilitare pentru membrul superior și inferior, sisteme de reeducare a mersului și echipamente de ergoterapie.",
+  },
+  "fizioterapie": {
+    descriere:
+      "Fizioterapie și hidroterapie: aparate de electroterapie, ultrasunete, laser, magnetoterapie, limfomasaj, lămpi cu infraroșu și căzi de hidroterapie.",
+    intro:
+      "Aparatură de fizioterapie pentru clinici de recuperare, băi terapeutice și cabinete de medicină fizică: aparate de electroterapie, ultrasunete și terapie combinată, laserterapie, magnetoterapie, terapie cu unde de șoc, aparate de limfomasaj (presoterapie), lămpi cu infraroșu, pachete calde și reci, ventuze cu vid și căzi pentru hidroterapie, tratament galvanic și masaj subacvatic.",
+  },
+  "oftalmologie": {
+    descriere:
+      "Oftalmologie: biomicroscoape, autorefractometre, unituri și scaune oftalmologice, lentile de diagnostic, rame de probă și optotipuri.",
+    intro:
+      "Echipamente de oftalmologie pentru cabinete, clinici și secții de specialitate: biomicroscoape (lămpi cu fantă), autorefractometre și keratometre, tonometre, biometre, lensmetre, unituri și scaune oftalmologice, mese electrice pentru aparate, lentile de diagnostic și laser, truse și rame de probă, foroptere și optotipuri pentru testarea acuității vizuale.",
+  },
+  "orl-audiologie": {
+    descriere:
+      "ORL și audiologie: audiometre, timpanometre, aparate de otoemisiuni, cabine audiometrice și nazofaringoscoape.",
+    intro:
+      "Echipamente ORL și de audiologie pentru cabinete, spitale și centre de screening auditiv: audiometre clinice și de screening, timpanometre (impedanțmetre), aparate de otoemisiuni pentru nou-născuți și adulți, cabine audiometrice izolate fonic, rinomanometre, nazofaringoscoape flexibile și video, irigatoare și sisteme pentru testarea vestibulară.",
+  },
+  "cardiologie": {
+    descriere:
+      "Cardiologie: electrocardiografe, holtere ECG și de tensiune, sisteme de test de efort, cabluri și electrozi ECG.",
+    intro:
+      "Aparatură de cardiologie pentru cabinete, ambulatorii și spitale: electrocardiografe cu 3, 6 și 12 canale, holtere ECG și holtere de tensiune arterială, sisteme ECG pe calculator și de telemedicină, aparate pentru indicele gleznă-braț, cicloergometre și accesorii pentru test de efort, cabluri de pacient, electrozi și cărucioare pentru electrocardiograf.",
+  },
+  "neurologie": {
+    descriere:
+      "Neurologie: electroencefalografe, electroneuromiografe, stimulatoare magnetice, căști și electrozi EEG.",
+    intro:
+      "Echipamente de neurologie și neurofiziologie pentru spitale și cabinete de specialitate: electroencefalografe (EEG) cu multe canale, electroneuromiografe (EMG), stimulatoare magnetice transcraniene, căști EEG, electrozi de tip cupă și ac, cabluri adaptoare și accesorii pentru investigații.",
+  },
+  "ecografie-imagistica": {
+    descriere:
+      "Ecografie și imagistică: ecografe staționare și portabile, ecografe wireless, sonde, osteodensitometre, camere termografice și videoprintere.",
+    intro:
+      "Aparatură de ecografie și imagistică pentru clinici, cabinete și spitale: ecografe staționare și portabile, ecografe ultraportabile wireless, sonde liniare, convexe și volumetrice, osteodensitometre cu ultrasunete, doppler vascular, camere termografice, videoprintere, cărucioare și accesorii pentru ecografie.",
+  },
+  "endoscopie": {
+    descriere:
+      "Endoscopie: sisteme de videoendoscopie, videogastroscoape, videocolonoscoape, bronhoscoape, surse de lumină și insuflatoare.",
+    intro:
+      "Echipamente de endoscopie pentru secții de gastroenterologie, pneumologie, urologie și blocuri operatorii: sisteme complete de videoendoscopie, videoprocesoare și surse de lumină, videogastroscoape, videocolonoscoape, duodenoscoape, bronhoscoape și cistoscoape, eco-endoscoape, insuflatoare de CO2, irigatoare, monitoare medicale și cărucioare.",
+  },
+  "ginecologie-neonatologie": {
+    descriere:
+      "Ginecologie și neonatologie: colposcoape, monitoare fetale, incubatoare, mese radiante și căzi pentru nașteri.",
+    intro:
+      "Echipamente de ginecologie, obstetrică și neonatologie pentru maternități, clinici și cabinete: colposcoape optice și video, monitoare fetale și sonde, incubatoare staționare și de transport, mese radiante pentru nou-născuți, căzi pentru nașteri, kituri pentru examinare și accesorii.",
+  },
 };
 
 export function seoCategorie(categorie) {
