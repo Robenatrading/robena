@@ -22,7 +22,7 @@
 - Admin categorii (`src/pages/admin-categorii.astro`); meniul și 404 citesc categoriile din baza de date (`src/lib/categoriiSite.js`).
 - Categoriile apar în ordine alfabetică (localeCompare „ro”).
 - Categoria „Alte produse” desființată; produsele mutate în Aparatură / Echipamente / Consumabile; redirecționări în `astro.config.mjs`.
-- Catalog nou: 5 categorii (Sterilizare, Dezinfectanți, Echipamente de protecție, ATI și urgență, Instrumentar chirurgical) + 53 produse; texte originale, NU copiate de pe medical-expert.ro.
+- Catalog nou: 5 categorii (Sterilizare, Dezinfectanți, Echipamente de protecție, ATI și urgență, Instrumentar chirurgical) + 53 produse; texte originale, NU copiate de pe site-urile furnizorilor.
 - Pozele: generate de Robert în Gemini, câte 4 produse pe imagine (grilă 2×2), tăiate în 4, decupate la obiect, fundal alb → transparent, WebP. Legate de produse prin SQL `update public.produse set imagine = '/images/produse/catalog/<slug>.webp' where slug = '<slug>';`.
 
 ## Ce mai e de făcut
