@@ -8,6 +8,12 @@ import { supabase, toateRandurile } from "./supabase.js";
 
 export const SITE = "https://robena.ro";
 
+/** „17 categorii”, dar „36 de produse”, „1174 de produse” (regula din română). */
+export function cuDe(n, cuvant) {
+  const r = n % 100;
+  return `${n} ${r >= 20 || (r === 0 && n > 0) ? "de " : ""}${cuvant}`;
+}
+
 let promisiune;
 
 export function catalogComplet() {

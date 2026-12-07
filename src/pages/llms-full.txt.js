@@ -3,7 +3,7 @@
    asistenții AI: nume, adresă, descriere scurtă, coduri CPV.
    Se generează la fiecare publicare (produsele noi apar singure).
    ========================================================= */
-import { catalogComplet, SITE } from "../lib/catalogAI.js";
+import { catalogComplet, cuDe, SITE } from "../lib/catalogAI.js";
 import { descriereScurta } from "../lib/descriere.js";
 import { denumireCpv } from "../lib/cpv.js";
 import { firma } from "../lib/firma.js";
@@ -15,7 +15,7 @@ export async function GET() {
   const randuri = [
     `# ${firma.nume} – lista completă a produselor`,
     "",
-    `> Toate cele ${total} de produse de pe ${SITE}/, pe categorii. Prețurile nu sunt publice: oferta se cere pentru fiecare produs din pagina lui (butonul „Solicită ofertă”) sau la ${SITE}/contact/, telefon ${firma.telefonAfisat}. Livrare în toată România; vânzare și prin achiziții publice (SEAP / SICAP).`,
+    `> Toate cele ${cuDe(total, "produse")} de pe ${SITE}/, pe categorii. Prețurile nu sunt publice: oferta se cere pentru fiecare produs din pagina lui (butonul „Solicită ofertă”) sau la ${SITE}/contact/, telefon ${firma.telefonAfisat}. Livrare în toată România; vânzare și prin achiziții publice (SEAP / SICAP).`,
     "",
   ];
 

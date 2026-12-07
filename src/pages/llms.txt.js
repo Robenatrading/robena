@@ -5,7 +5,7 @@
    categoriile noi și numărul de produse sunt mereu la zi.
    Adresa de e-mail NU apare aici intenționat (rămâne ascunsă).
    ========================================================= */
-import { catalogComplet, SITE } from "../lib/catalogAI.js";
+import { catalogComplet, cuDe, SITE } from "../lib/catalogAI.js";
 import { seoCategorie } from "../lib/categoriiSeo.js";
 import { firma } from "../lib/firma.js";
 
@@ -16,7 +16,7 @@ export async function GET() {
   const randuri = [
     `# ${firma.nume}`,
     "",
-    `> ${firma.nume} (robena.ro) este furnizor din România de mobilier medical, aparatură și echipamente medicale, consumabile, instrumentar, produse pentru sterilizare și dezinfecție, echipamente de protecție, mobilier metalic și de birou. Vinde către spitale, clinici, cabinete medicale, laboratoare, instituții publice, școli și companii, inclusiv prin achiziții publice (SEAP / SICAP). Catalogul are ${total} de produse în ${categorii.length} de categorii.`,
+    `> ${firma.nume} (robena.ro) este furnizor din România de mobilier medical, aparatură și echipamente medicale, consumabile, instrumentar, produse pentru sterilizare și dezinfecție, echipamente de protecție, mobilier metalic și de birou. Vinde către spitale, clinici, cabinete medicale, laboratoare, instituții publice, școli și companii, inclusiv prin achiziții publice (SEAP / SICAP). Catalogul are ${cuDe(total, "produse")} în ${cuDe(categorii.length, "categorii")}.`,
     "",
     "Informații importante:",
     "",
@@ -29,7 +29,7 @@ export async function GET() {
     "## Categorii de produse",
     "",
     ...categorii.map(
-      (c) => `- [${c.nume}](${c.url}): ${seoCategorie(c).descriere} (${c.produse.length} produse)`
+      (c) => `- [${c.nume}](${c.url}): ${seoCategorie(c).descriere} (${cuDe(c.produse.length, "produse")})`
     ),
     "",
     "## Pagini utile",
