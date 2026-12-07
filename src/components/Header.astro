@@ -279,7 +279,7 @@ const categorii = await categoriiSite();
           id="camp-cautare-produse"
           type="search"
           autocomplete="off"
-          placeholder="Caută produse… (ex. pat, pătură, tensiometru)"
+          placeholder="Caută după nume, descriere sau cod (ex. tensiometru, ROBENA1234)"
           enterkeyhint="search"
           class="w-full rounded-xl border border-slate-300 py-4 pl-12 pr-14 text-base outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
         />
@@ -386,7 +386,7 @@ const categorii = await categoriiSite();
         </div>
         <div class="min-w-0">
           <p class="font-semibold text-slate-900">${nume}</p>
-          <p class="mt-1 text-sm text-slate-500">${escapeHtml(produs.c)}</p>
+          <p class="mt-1 text-sm text-slate-500">${escapeHtml(produs.c)}${produs.k ? ` · <span class="font-mono font-semibold text-slate-700">ROBENA${escapeHtml(produs.k)}</span>` : ""}</p>
         </div>
       </a>`;
   }

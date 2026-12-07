@@ -13,8 +13,7 @@ export const firma = {
   cui: "", // ex. "RO12345678"
   regCom: "", // ex. "J33/123/2020"
 
-  telefon: "+40740413699",
-  telefonAfisat: "0740 413 699",
+  // Telefonul a fost scos intenționat de pe site (dec. 2026): contactul se face prin formularul de ofertă.
   email: "robena.trading@yahoo.com",
 
   adresa: {
@@ -38,11 +37,9 @@ export function organizationSchema(siteUrl, descriere) {
       url: `${siteUrl}/images/logo-robena.png`,
     },
     description: descriere,
-    telephone: firma.telefon,
     areaServed: { "@type": "Country", name: "România" },
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: firma.telefon,
       url: `${siteUrl}/contact/`,
       contactType: "sales",
       areaServed: "RO",

@@ -17,7 +17,7 @@ import Footer from "../components/Footer.astro";
 
     <meta
       name="description"
-      content="Solicitați ofertă de la ROBENA TRADING pentru mobilier medical și metalic, aparatură, echipamente, textile și consumabile. Telefon 0740 413 699."
+      content="Solicitați ofertă de la ROBENA TRADING pentru mobilier medical și metalic, aparatură, echipamente, textile și consumabile. Completați formularul de ofertă."
     />
 
     <link rel="icon" type="image/png" href="/favicon.png?v=2" />
@@ -27,7 +27,7 @@ import Footer from "../components/Footer.astro";
     <meta property="og:locale" content="ro_RO" />
     <meta property="og:site_name" content="ROBENA TRADING" />
     <meta property="og:title" content="Contact și solicitare ofertă | ROBENA TRADING" />
-    <meta property="og:description" content="Solicitați ofertă pentru mobilier medical, mobilier metalic, aparatură, echipamente, textile și consumabile. Telefon 0740 413 699." />
+    <meta property="og:description" content="Solicitați ofertă pentru mobilier medical, mobilier metalic, aparatură, echipamente, textile și consumabile. Completați formularul de ofertă." />
     <meta property="og:url" content="https://robena.ro/contact/" />
     <meta property="og:image" content="https://robena.ro/images/hero-robena-transparent.png" />
 
@@ -59,47 +59,7 @@ import Footer from "../components/Footer.astro";
             </p>
           </div>
 
-<div class="mb-4 grid gap-3 md:grid-cols-2">
-  <div
-    class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
-  >
-    <div
-      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-700"
-    >
-      <svg
-        class="h-5 w-5"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        aria-hidden="true"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106a1.125 1.125 0 0 0-1.173.417l-.97 1.293a1.125 1.125 0 0 1-1.21.38 12.035 12.035 0 0 1-7.143-7.143 1.125 1.125 0 0 1 .38-1.21l1.293-.97c.36-.27.525-.735.417-1.173L6.963 3.102A1.125 1.125 0 0 0 5.872 2.25H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z"
-        />
-      </svg>
-    </div>
-
-    <div>
-      <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
-        Telefon
-      </p>
-
-      <p class="mt-1 hidden font-bold text-slate-900 md:block">
-        0740 413 699
-      </p>
-
-      <a
-        href="tel:+40740413699"
-        class="mt-1 block font-bold text-blue-700 md:hidden"
-      >
-        0740 413 699
-      </a>
-    </div>
-  </div>
-
+<div class="mb-4">
   <div
     class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
   >
@@ -144,6 +104,12 @@ import Footer from "../components/Footer.astro";
                 name="produs"
                 value=""
               />
+
+              <!-- Produsul pentru care se cere oferta (cu codul ROBENA), vine din pagina produsului -->
+              <p
+                id="produs-afisat"
+                class="hidden rounded-lg bg-blue-50 px-4 py-3 text-sm text-slate-700"
+              ></p>
 
               <div>
                 <label
@@ -299,6 +265,20 @@ import Footer from "../components/Footer.astro";
         produsAscuns instanceof HTMLInputElement
       ) {
         produsAscuns.value = produsDinLink;
+      }
+
+      // Arată clientului produsul (și codul lui) pentru care cere oferta
+      const produsAfisat =
+        document.querySelector("#produs-afisat");
+
+      if (produsAfisat instanceof HTMLElement && produsDinLink) {
+        const eticheta = document.createElement("span");
+        eticheta.textContent = "Cerere de ofertă pentru: ";
+        const valoare = document.createElement("strong");
+        valoare.className = "text-slate-900";
+        valoare.textContent = produsDinLink;
+        produsAfisat.replaceChildren(eticheta, valoare);
+        produsAfisat.classList.remove("hidden");
       }
 
       function afiseazaMesaj(

@@ -7,6 +7,7 @@ import { catalogComplet, cuDe, SITE } from "../lib/catalogAI.js";
 import { descriereScurta } from "../lib/descriere.js";
 import { denumireCpv } from "../lib/cpv.js";
 import { firma } from "../lib/firma.js";
+import { codProdus } from "../lib/codProdus.js";
 
 export async function GET() {
   const categorii = (await catalogComplet()).filter((c) => c.produse.length > 0);
@@ -15,7 +16,7 @@ export async function GET() {
   const randuri = [
     `# ${firma.nume} – lista completă a produselor`,
     "",
-    `> Toate cele ${cuDe(total, "produse")} de pe ${SITE}/, pe categorii. Prețurile nu sunt publice: oferta se cere pentru fiecare produs din pagina lui (butonul „Solicită ofertă”) sau la ${SITE}/contact/, telefon ${firma.telefonAfisat}. Livrare în toată România; vânzare și prin achiziții publice (SEAP / SICAP).`,
+    `> Toate cele ${cuDe(total, "produse")} de pe ${SITE}/, pe categorii. Prețurile nu sunt publice: oferta se cere pentru fiecare produs din pagina lui (butonul „Solicită ofertă”) sau la ${SITE}/contact/. Fiecare produs are un cod (ex. ROBENA1234), care se poate căuta pe site și se trece în cererea de ofertă. Livrare în toată România; vânzare și prin achiziții publice (SEAP / SICAP).`,
     "",
   ];
 
@@ -25,7 +26,7 @@ export async function GET() {
       const cpv = p.cpv.length
         ? ` CPV: ${p.cpv.map((cod) => `${cod}${denumireCpv(cod) ? ` (${denumireCpv(cod)})` : ""}`).join("; ")}.`
         : "";
-      randuri.push(`- [${p.nume}](${p.url}): ${descriereScurta(p.descriere, p.nume)}${cpv}`);
+      randuri.push(`- [${p.nume}](${p.url}) (cod ${codProdus(p.id)}): ${descriereScurta(p.descriere, p.nume)}${cpv}`);
     }
     randuri.push("");
   }

@@ -4,11 +4,13 @@
    produs nou din admin apare singur în căutare.
    Câmpuri scurte, ca fișierul să fie mic:
    n = nume, u = adresa, i = poza, c = categoria,
-   d = cuvinte din descriere, p = coduri CPV.
+   d = cuvinte din descriere, p = coduri CPV,
+   k = numărul din codul de produs (ROBENA1234 → 1234).
    ========================================================= */
 import { supabase, toateRandurile } from "../lib/supabase.js";
 import { imagineRapida } from "../lib/imagini.js";
 import { normalizeaza } from "../lib/cautare.js";
+import { numarCod } from "../lib/codProdus.js";
 
 export async function GET() {
   const [produse, categorii] = await Promise.all([
@@ -45,6 +47,7 @@ export async function GET() {
       c: cat.nume,
       d: [...cuvinteProdus[index]].filter((c) => frecventa.get(c) <= limita).join(" "),
       p: [...new Set(String(p.descriere ?? "").match(/\b\d{8}-\d\b/g) ?? [])],
+      k: numarCod(p.id),
     };
   });
 

@@ -12,18 +12,36 @@
    - început de cuvânt: „exam” → „examinare”;
    - greșeli de tastare (litere sau cifre greșite, lipsă,
      în plus sau inversate): „ptaura”, „tensiomtru”, „ffp3”;
-   - coduri CPV: „33192300” sau „33192300-5”.
+   - coduri CPV: „33192300” sau „33192300-5”;
+   - codul de produs: „ROBENA1234”, „robena 1234”, „Robena-1234”
+     sau doar „1234”;
+   - cuvinte din descrierea produsului („telecomanda”, „inox”,
+     „pliabil”), chiar aproximative; la 3 sau mai multe cuvinte
+     nu e nevoie să se potrivească toate.
 
    Rezultatul are două liste:
-   - „potrivite”: produsele care se potrivesc cu tot ce s-a scris
-     (ex. pentru „pat”: întâi paturile);
+   - „potrivite”: produsele care se potrivesc cu ce s-a scris
+     (ex. pentru „pat”: întâi paturile, apoi produsele care
+     pomenesc patul doar în descriere);
    - „altele”: restul produselor, cele mai apropiate primele.
    ========================================================= */
 
 const CUVINTE_IGNORATE = new Set([
   "de", "din", "pentru", "cu", "si", "sau", "la", "in", "pe", "un", "o",
   "al", "ale", "a", "lui", "lor", "cel", "cea", "cei", "cele", "mai",
+  // cuvinte de legătură din frazele scrise în căutare
+  "care", "ce", "este", "sunt", "se", "prin", "ca", "cum", "imi", "am",
+  "vreau", "caut", "cautam", "doresc", "dorim", "nevoie", "trebuie", "va", "rog",
 ]);
+
+/** Codul de produs din textul căutat: „ROBENA1234”, „robena 1234” sau doar „1234”. */
+function codCautat(text) {
+  const simplu = normalizeaza(text);
+  const cuPrefix = simplu.match(/(?:^|\s)robena\s?(\d{1,6})(?=\s|$)/);
+  if (cuPrefix) return { numar: Number(cuPrefix[1]), cuPrefix: true };
+  const doarCifre = simplu.match(/^\d{4,5}$/);
+  return doarCifre ? { numar: Number(doarCifre[0]), cuPrefix: false } : null;
+}
 
 /** Fără diacritice, litere mici: „Pătură” → „patura”. */
 export function normalizeaza(text) {
@@ -219,27 +237,56 @@ const PRAG_GRESELI = 0.6;
 
 function principalProdus(cuvantCautat, produs) {
   const inNume = potrivire(cuvantCautat, produs._cuvinteNume, produs._cuvinteNumeD);
-  const inCategorie =
-    potrivire(cuvantCautat, produs._cuvinteCategorie, produs._cuvinteCategorieD) * 0.8;
+  const categorie = potrivire(cuvantCautat, produs._cuvinteCategorie, produs._cuvinteCategorieD);
+  const inCategorie = categorie * 0.8;
   const cifre = cuvantCautat.simplu.replace(/\D/g, "");
   const inCpv =
     /^\d{3,}$/.test(cuvantCautat.simplu) && produs._cpv.some((cod) => cod.startsWith(cifre))
       ? 0.9
       : 0;
-  return { inNume, principal: Math.max(inNume, inCategorie, inCpv) };
+  // „gasit”: cuvântul e în nume, în categorie („chirurgicală” → Instrumentar chirurgical) sau în CPV
+  return { inNume, principal: Math.max(inNume, inCategorie, inCpv), gasit: Math.max(inNume, categorie, inCpv) };
+}
+
+/* Cât de bine trebuie să se potrivească un cuvânt în descriere ca să conteze:
+   - când cuvântul există undeva fără greșeli: exact / aceeași rădăcină,
+     iar începutul de cuvânt doar la cuvinte de 5+ litere („inox” ≠ „inoxidabil” e ok, „pat” ≠ „patru”);
+   - altfel (cuvânt scris cu greșeli): o singură greșeală, la cuvinte de 5+ litere. */
+function pragDescriere(cuvant, prag) {
+  const lung = cuvant.simplu.length >= 5;
+  if (prag === PRAG_SIGUR) return lung ? 0.85 : 0.95;
+  return lung ? 0.72 : 0.95;
+}
+
+/* Câte cuvinte trebuie găsite: toate până la 2 cuvinte; la fraze mai lungi
+   se acceptă câteva lipsă (3 → 2, 4 → 3, 5 → 3, 6 → 4). */
+function cuvinteNecesare(numar) {
+  return numar <= 2 ? numar : numar - Math.floor((numar - 1) / 2);
 }
 
 export function cauta(produsePregatite, text) {
   const cuvinte = cuvinteCautare(text);
   if (!cuvinte.length) return { cuvinte, potrivite: [], altele: [] };
 
+  // Codul de produs („ROBENA1234”): produsul acela, direct
+  const cod = codCautat(text);
+  const produsCod = cod ? produsePregatite.find((p) => p.k === cod.numar) : undefined;
+  if (produsCod && cod.cuPrefix) return { cuvinte, potrivite: [produsCod], altele: [] };
+
   const frazaCautata = cuvinte.map((c) => c.simplu).join(" ");
 
-  const praguri = cuvinte.map((cuvant) =>
-    produsePregatite.some((p) => principalProdus(cuvant, p).principal >= PRAG_SIGUR)
+  const praguri = cuvinte.map((cuvant) => {
+    const pragD = pragDescriere(cuvant, PRAG_SIGUR);
+    return produsePregatite.some(
+      (p) =>
+        principalProdus(cuvant, p).gasit >= PRAG_SIGUR ||
+        celMaiBun(cuvant.simplu, p._cuvinteDescriere) >= pragD
+    )
       ? PRAG_SIGUR
-      : PRAG_GRESELI
-  );
+      : PRAG_GRESELI;
+  });
+
+  const necesare = cuvinteNecesare(cuvinte.length);
 
   const evaluate = produsePregatite.map((produs) => {
     let scor = 0;
@@ -247,10 +294,12 @@ export function cauta(produsePregatite, text) {
     let apropiere = 0;
 
     for (const [index, cuvant] of cuvinte.entries()) {
-      const { principal } = principalProdus(cuvant, produs);
+      const { principal, gasit } = principalProdus(cuvant, produs);
       const inDescriere = celMaiBun(cuvant.simplu, produs._cuvinteDescriere);
 
-      if (principal >= praguri[index]) importante++;
+      if (gasit >= praguri[index] || inDescriere >= pragDescriere(cuvant, praguri[index])) {
+        importante++;
+      }
       scor += principal * 10 + inDescriere * 2;
 
       // primul cuvânt din nume contează mai mult („pat” → „Pat de spital…”)
@@ -270,7 +319,8 @@ export function cauta(produsePregatite, text) {
     return {
       produs,
       scor,
-      complet: importante === cuvinte.length,
+      importante,
+      complet: importante >= necesare,
       ordine: scor + apropiere * 3,
     };
   });
@@ -279,13 +329,22 @@ export function cauta(produsePregatite, text) {
 
   const potrivite = evaluate
     .filter((e) => e.complet)
-    .sort((a, b) => b.scor - a.scor || dupaNume(a, b))
+    .sort((a, b) => b.importante - a.importante || b.scor - a.scor || dupaNume(a, b))
     .map((e) => e.produs);
 
   const altele = evaluate
     .filter((e) => !e.complet)
     .sort((a, b) => b.ordine - a.ordine || dupaNume(a, b))
     .map((e) => e.produs);
+
+  // Doar cifre („1234”) care sunt codul unui produs: produsul acela primul
+  if (produsCod) {
+    return {
+      cuvinte,
+      potrivite: [produsCod, ...potrivite.filter((p) => p !== produsCod)],
+      altele: altele.filter((p) => p !== produsCod),
+    };
+  }
 
   return { cuvinte, potrivite, altele };
 }
