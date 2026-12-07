@@ -105,6 +105,12 @@ export const categoriiSeo = {
     intro:
       "Produse pentru recuperare medicală și mobilitate, pentru spitale, centre de recuperare, cămine și îngrijire la domiciliu: scaune cu rotile manuale și electrice, cadre de mers, rolatoare, cârje și bastoane, orteze și dispozitive de imobilizare, aparate de electroterapie și fizioterapie, accesorii pentru baie și pentru transferul pacientului.",
   },
+  "ortopedie-orteze": {
+    descriere:
+      "Ortopedie și orteze: orteze pentru genunchi, gleznă, mână, cot, umăr și coloană, gulere cervicale, ciorapi compresivi, perne ortopedice și branțuri.",
+    intro:
+      "Orteze și articole ortopedice pentru spitale, clinici de ortopedie, centre de recuperare, farmacii și pacienți: orteze de imobilizare și de stabilizare pentru genunchi, gleznă, mână, încheietură, cot și umăr, cizme walker, gulere cervicale, corsete și centuri lombare, corectoare de postură, ciorapi medicali compresivi și antitrombotici, perne ortopedice, talonete și branțuri, pentru tratamentul leziunilor, recuperarea după operații și prevenție.",
+  },
   "lampi-medicale": {
     descriere:
       "Lămpi medicale: lămpi de examinare, lămpi de operație, lămpi frontale, lămpi cu lupă și lămpi UV pentru dezinfecția aerului.",
