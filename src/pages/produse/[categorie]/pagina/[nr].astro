@@ -1,0 +1,48 @@
+---
+import PaginaCategorie from "../../../../components/PaginaCategorie.astro";
+import { supabase, toateRandurile } from "../../../../lib/supabase.js";
+import { PE_PAGINA } from "../../../../lib/paginare.js";
+
+// paginile 2, 3, … ale fiecărei categorii (prima pagină e /produse/<categorie>/)
+export async function getStaticPaths() {
+  const { data: categorii, error } = await supabase
+    .from("categorii")
+    .select("id, nume, slug, imagine, ordine")
+    .order("ordine", { ascending: true });
+  if (error) throw new Error(`Categoriile nu au putut fi încărcate: ${error.message}`);
+
+  const { data: produse, error: e2 } = await toateRandurile(() =>
+    supabase
+      .from("produse")
+      .select("id, nume, slug, descriere, imagine, ordine, categorie_id")
+      .order("ordine", { ascending: true })
+  );
+  if (e2) throw new Error(`Produsele nu au putut fi încărcate: ${e2.message}`);
+
+  const pagini = [];
+  for (const categorie of categorii ?? []) {
+    const aleCategoriei = (produse ?? [])
+      .filter((p) => p.categorie_id === categorie.id)
+      .sort((a, b) => (a.ordine ?? 0) - (b.ordine ?? 0) || a.id - b.id);
+    const totalPagini = Math.ceil(aleCategoriei.length / PE_PAGINA);
+    for (let nr = 2; nr <= totalPagini; nr++) {
+      pagini.push({
+        params: { categorie: categorie.slug, nr: String(nr) },
+        props: {
+          categorie,
+          produse: aleCategoriei.slice((nr - 1) * PE_PAGINA, nr * PE_PAGINA),
+          pagina: nr,
+          totalPagini,
+          totalProduse: aleCategoriei.length,
+          primulIndex: (nr - 1) * PE_PAGINA,
+        },
+      });
+    }
+  }
+  return pagini;
+}
+
+const props = Astro.props;
+---
+
+<PaginaCategorie {...props} produseError={null} />
