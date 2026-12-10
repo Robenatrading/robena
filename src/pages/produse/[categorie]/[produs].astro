@@ -3,6 +3,7 @@ import "../../../styles/global.css";
 import Header from "../../../components/Header.astro";
 import SeapSection from "../../../components/SeapSection.astro";
 import Footer from "../../../components/Footer.astro";
+import TelefonWhatsapp from "../../../components/TelefonWhatsapp.astro";
 import { supabase, toateRandurile } from "../../../lib/supabase.js";
 import { imagineRapida } from "../../../lib/imagini.js";
 import { codProdus } from "../../../lib/codProdus.js";
@@ -374,13 +375,14 @@ const webPageSchema = {
               set:html={continutDescriere}
             />
 
-            <div class="mt-8">
+            <div class="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href={legaturaOferta}
                 class="inline-flex rounded-xl bg-blue-700 px-7 py-3 font-semibold text-white transition hover:bg-blue-800"
               >
                 Solicită ofertă
               </a>
+              <TelefonWhatsapp />
             </div>
 
           </div>

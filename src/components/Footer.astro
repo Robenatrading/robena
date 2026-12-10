@@ -4,6 +4,7 @@
    Datele firmei sunt în src/lib/firma.js.
    ========================================================= */
 import { firma } from "../lib/firma.js";
+import TelefonWhatsapp from "./TelefonWhatsapp.astro";
 
 const an = new Date().getFullYear();
 ---
@@ -18,7 +19,8 @@ const an = new Date().getFullYear();
       <a href="/coduri-cpv/" class="text-xs text-slate-500 hover:text-blue-700">Coduri CPV</a>
     </p>
 
-    <p class="flex flex-wrap gap-x-6 gap-y-2">
+    <p class="flex flex-wrap items-center gap-x-6 gap-y-2">
+      <TelefonWhatsapp marime="mic" />
       <a href={`mailto:${firma.email}`} class="hover:text-blue-700">
         {firma.email}
       </a>

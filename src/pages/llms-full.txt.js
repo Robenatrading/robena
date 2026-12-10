@@ -16,7 +16,7 @@ export async function GET() {
   const randuri = [
     `# ${firma.nume} – lista completă a produselor`,
     "",
-    `> Toate cele ${cuDe(total, "produse")} de pe ${SITE}/, pe categorii. Prețurile nu sunt publice: oferta se cere pentru fiecare produs din pagina lui (butonul „Solicită ofertă”) sau la ${SITE}/contact/. Fiecare produs are un cod (ex. ROBENA1234), care se poate căuta pe site și se trece în cererea de ofertă. Livrare în toată România; vânzare și prin achiziții publice (SEAP / SICAP).`,
+    `> Toate cele ${cuDe(total, "produse")} de pe ${SITE}/, pe categorii. Prețurile nu sunt publice: oferta se cere pentru fiecare produs din pagina lui (butonul „Solicită ofertă”) sau la ${SITE}/contact/, telefon și WhatsApp ${firma.telefonAfisat}. Fiecare produs are un cod (ex. ROBENA1234), care se poate căuta pe site și se trece în cererea de ofertă. Livrare în toată România; vânzare și prin achiziții publice (SEAP / SICAP).`,
     "",
   ];
 

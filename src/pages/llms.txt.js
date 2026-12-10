@@ -42,6 +42,7 @@ export async function GET() {
     "",
     "## Contact",
     "",
+    `- Telefon și WhatsApp: ${firma.telefonAfisat} (${firma.telefon})`,
     `- Formular de ofertă: ${SITE}/contact/`,
     `- Site: ${SITE}/`,
     "",

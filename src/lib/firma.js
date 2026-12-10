@@ -13,7 +13,11 @@ export const firma = {
   cui: "", // ex. "RO12345678"
   regCom: "", // ex. "J33/123/2020"
 
-  // Telefonul a fost scos intenționat de pe site (dec. 2026): contactul se face prin formularul de ofertă.
+  // Telefon (pus la loc în 10 dec. 2026, număr nou). „telefon” e pentru link-ul de apel (tel:),
+  // „whatsapp” e același număr fără „+”, pentru link-ul https://wa.me/...
+  telefon: "+40750821459",
+  telefonAfisat: "0750 821 459",
+  whatsapp: "40750821459",
   email: "robena.trading@yahoo.com",
 
   adresa: {
@@ -37,9 +41,11 @@ export function organizationSchema(siteUrl, descriere) {
       url: `${siteUrl}/images/logo-robena.png`,
     },
     description: descriere,
+    telephone: firma.telefon,
     areaServed: { "@type": "Country", name: "România" },
     contactPoint: {
       "@type": "ContactPoint",
+      telephone: firma.telefon,
       url: `${siteUrl}/contact/`,
       contactType: "sales",
       areaServed: "RO",

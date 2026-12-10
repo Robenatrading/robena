@@ -3,6 +3,7 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import SeapSection from "../components/SeapSection.astro";
 import Footer from "../components/Footer.astro";
+import TelefonWhatsapp from "../components/TelefonWhatsapp.astro";
 ---
 
 <!doctype html>
@@ -17,7 +18,7 @@ import Footer from "../components/Footer.astro";
 
     <meta
       name="description"
-      content="Solicitați ofertă de la ROBENA TRADING pentru mobilier medical și metalic, aparatură, echipamente, textile și consumabile. Completați formularul de ofertă."
+      content="Solicitați ofertă de la ROBENA TRADING pentru mobilier medical și metalic, aparatură, echipamente, textile și consumabile. Telefon și WhatsApp 0750 821 459."
     />
 
     <link rel="icon" type="image/png" href="/favicon.png?v=2" />
@@ -27,7 +28,7 @@ import Footer from "../components/Footer.astro";
     <meta property="og:locale" content="ro_RO" />
     <meta property="og:site_name" content="ROBENA TRADING" />
     <meta property="og:title" content="Contact și solicitare ofertă | ROBENA TRADING" />
-    <meta property="og:description" content="Solicitați ofertă pentru mobilier medical, mobilier metalic, aparatură, echipamente, textile și consumabile. Completați formularul de ofertă." />
+    <meta property="og:description" content="Solicitați ofertă pentru mobilier medical, mobilier metalic, aparatură, echipamente, textile și consumabile. Telefon și WhatsApp 0750 821 459." />
     <meta property="og:url" content="https://robena.ro/contact/" />
     <meta property="og:image" content="https://robena.ro/images/hero-robena-transparent.png" />
 
@@ -58,6 +59,15 @@ import Footer from "../components/Footer.astro";
               transmisă către ROBENA TRADING.
             </p>
           </div>
+
+<div class="mb-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+  <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
+    Telefon / WhatsApp
+  </p>
+  <div class="mt-2">
+    <TelefonWhatsapp />
+  </div>
+</div>
 
 <div class="mb-4">
   <div
