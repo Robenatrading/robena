@@ -14,6 +14,14 @@
 
    Butonul WhatsApp apare peste tot (calculator, telefon, tabletă) —
    pus la loc și pe calculator la cererea lui Robert (10 dec. 2026).
+
+   Pe calculator (cu mouse), click pe WhatsApp (scriptul de jos):
+   - Chrome / Edge: încearcă aplicația WhatsApp instalată
+     (whatsapp://send?phone=...); dacă în ~2 secunde nu s-a deschis
+     nimic, deschide WhatsApp Web într-o filă nouă.
+   - Firefox / Safari: deschide direct WhatsApp Web (acolo încercarea
+     aplicației lipsă afișează un mesaj de eroare urât).
+   Pe telefon / tabletă rămâne linkul wa.me, care deschide aplicația.
    ========================================================= */
 import { firma } from "../lib/firma.js";
 
@@ -56,6 +64,7 @@ const linkWhatsapp = `https://wa.me/${firma.whatsapp}`;
     href={linkWhatsapp}
     target="_blank"
     rel="noopener"
+    data-whatsapp={firma.whatsapp}
     class:list={[
       "inline-flex items-center gap-2 whitespace-nowrap font-semibold text-white transition",
       mic
@@ -77,3 +86,49 @@ const linkWhatsapp = `https://wa.me/${firma.whatsapp}`;
     WhatsApp
   </a>
 </span>
+
+<script>
+  // Pe calculator: aplicația WhatsApp instalată sau, dacă nu există, WhatsApp Web.
+  // (Scriptul se pune o singură dată în pagină, chiar dacă butonul apare de mai multe ori.)
+  const ePc = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const linkWeb = (numar: string) => `https://web.whatsapp.com/send?phone=${numar}`;
+  const linkAplicatie = (numar: string) => `whatsapp://send?phone=${numar}`;
+
+  function deschideWeb(numar: string) {
+    const fereastra = window.open(linkWeb(numar), "_blank");
+    if (fereastra) fereastra.opener = null;
+    else window.location.href = linkWeb(numar); // filă nouă blocată → în aceeași filă
+  }
+
+  document.addEventListener("click", (eveniment) => {
+    const tinta = eveniment.target as HTMLElement | null;
+    const buton = tinta?.closest?.("a[data-whatsapp]") as HTMLAnchorElement | null;
+    if (!buton || !ePc()) return; // telefon / tabletă: rămâne linkul wa.me
+    if (eveniment.button !== 0 || eveniment.ctrlKey || eveniment.metaKey || eveniment.shiftKey) return;
+
+    eveniment.preventDefault();
+    const numar = buton.dataset.whatsapp || "";
+    const eChromeSauEdge = /Chrome\//.test(navigator.userAgent) && !/Firefox\//.test(navigator.userAgent);
+
+    if (!eChromeSauEdge) {
+      deschideWeb(numar);
+      return;
+    }
+
+    // Dacă aplicația pornește, pagina pierde focusul → nu mai deschidem și WhatsApp Web.
+    let aplicatiaADeschis = false;
+    const marcheaza = () => {
+      aplicatiaADeschis = true;
+    };
+    window.addEventListener("blur", marcheaza, { once: true });
+    document.addEventListener("visibilitychange", marcheaza, { once: true });
+
+    window.location.href = linkAplicatie(numar);
+
+    window.setTimeout(() => {
+      window.removeEventListener("blur", marcheaza);
+      document.removeEventListener("visibilitychange", marcheaza);
+      if (!aplicatiaADeschis && document.hasFocus()) deschideWeb(numar);
+    }, 2000);
+  });
+</script>
