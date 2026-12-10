@@ -4,6 +4,7 @@ import Header from "../components/Header.astro";
 import SeapSection from "../components/SeapSection.astro";
 import Footer from "../components/Footer.astro";
 import TelefonWhatsapp from "../components/TelefonWhatsapp.astro";
+import { firma } from "../lib/firma.js";
 ---
 
 <!doctype html>
@@ -85,22 +86,25 @@ import TelefonWhatsapp from "../components/TelefonWhatsapp.astro";
 
     <div class="min-w-0">
       <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
-        E-mail
+        E-mail<span class="doar-pe-pc"> / Telefon</span>
       </p>
 
-      <p class="mt-1 break-all font-bold text-slate-900">
-        robena.trading@yahoo.com
+      <!-- Pe calculator: e-mail „sau” telefon în aceeași căsuță (fără WhatsApp).
+           Pe telefon / tabletă: doar e-mailul aici, telefonul + WhatsApp în căsuța de mai jos. -->
+      <p class="mt-1 font-bold text-slate-900">
+        <span class="break-all">robena.trading@yahoo.com</span>
+        <span class="doar-pe-pc">
+          <span class="mx-2 font-normal text-slate-500">sau</span>
+          <a href={`tel:${firma.telefon}`} class="whitespace-nowrap hover:text-blue-700">{firma.telefonAfisat}</a>
+        </span>
       </p>
     </div>
   </div>
 </div>
 
-<!-- Pe calculator: „sau” între e-mail și telefon, fără WhatsApp. Pe telefon/tabletă: cu WhatsApp. -->
-<p class="doar-pe-pc -mt-1 mb-3 text-center text-sm font-semibold text-slate-500">sau</p>
-
-<div class="mb-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+<div class="ascuns-pe-pc mb-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
   <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
-    Telefon<span class="ascuns-pe-pc"> / WhatsApp</span>
+    Telefon / WhatsApp
   </p>
   <div class="mt-2">
     <TelefonWhatsapp />
