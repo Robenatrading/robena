@@ -11,6 +11,7 @@
    marime="mic"  → rând simplu (subsol)
    marime="mare" → butoane mari (pagina Contact, pagina produsului)
    sau           → scrie „sau” înaintea numărului, doar pe calculator
+   (între număr și butonul WhatsApp „sau” apare mereu pe calculator)
 
    Butonul WhatsApp apare peste tot (calculator, telefon, tabletă) —
    pus la loc și pe calculator la cererea lui Robert (10 dec. 2026).
@@ -32,7 +33,7 @@ const linkWhatsapp = `https://wa.me/${firma.whatsapp}`;
 ---
 
 <span class:list={["inline-flex flex-wrap items-center", mic ? "gap-x-3 gap-y-2" : "gap-3"]}>
-  {sau && <span class="doar-pe-pc text-slate-500">sau</span>}
+  {sau && <span class="doar-pe-pc font-normal text-slate-500">sau</span>}
   <a
     href={`tel:${firma.telefon}`}
     class:list={[
@@ -60,6 +61,7 @@ const linkWhatsapp = `https://wa.me/${firma.whatsapp}`;
     {firma.telefonAfisat}
   </a>
 
+  <span class="doar-pe-pc font-normal text-slate-500">sau</span>
   <a
     href={linkWhatsapp}
     target="_blank"
