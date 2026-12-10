@@ -10,6 +10,26 @@ body {
   background: #ffffff;
   color: #172033;
 }
+
+/* =========================================================
+   Calculator (cu mouse) față de telefon / tabletă (cu degetul).
+   Se recunoaște după mouse, nu după lățimea ecranului, ca
+   tabletele mari să primească tot varianta de telefon.
+   .ascuns-pe-pc → nu apare pe calculator (ex. butonul WhatsApp)
+   .doar-pe-pc   → apare doar pe calculator (ex. „sau” dintre e-mail și telefon)
+   ========================================================= */
+@media (hover: hover) and (pointer: fine) {
+  .ascuns-pe-pc {
+    display: none !important;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .doar-pe-pc {
+    display: none !important;
+  }
+}
+
 /* =========================================================
    Descrierea produsului (paragrafe, subtitluri, liste)
    ========================================================= */

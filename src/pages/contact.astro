@@ -95,9 +95,12 @@ import TelefonWhatsapp from "../components/TelefonWhatsapp.astro";
   </div>
 </div>
 
+<!-- Pe calculator: „sau” între e-mail și telefon, fără WhatsApp. Pe telefon/tabletă: cu WhatsApp. -->
+<p class="doar-pe-pc -mt-1 mb-3 text-center text-sm font-semibold text-slate-500">sau</p>
+
 <div class="mb-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
   <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
-    Telefon / WhatsApp
+    Telefon<span class="ascuns-pe-pc"> / WhatsApp</span>
   </p>
   <div class="mt-2">
     <TelefonWhatsapp />

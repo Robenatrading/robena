@@ -10,16 +10,21 @@
 
    marime="mic"  → rând simplu (subsol)
    marime="mare" → butoane mari (pagina Contact, pagina produsului)
+   sau           → scrie „sau” înaintea numărului, doar pe calculator
+
+   Pe calculator (cu mouse) butonul WhatsApp NU apare — cerut de
+   Robert; pe telefon și tabletă apare (clasele din global.css).
    ========================================================= */
 import { firma } from "../lib/firma.js";
 
-const { marime = "mare" } = Astro.props;
+const { marime = "mare", sau = false } = Astro.props;
 const mic = marime === "mic";
 
 const linkWhatsapp = `https://wa.me/${firma.whatsapp}`;
 ---
 
 <span class:list={["inline-flex flex-wrap items-center", mic ? "gap-x-3 gap-y-2" : "gap-3"]}>
+  {sau && <span class="doar-pe-pc text-slate-500">sau</span>}
   <a
     href={`tel:${firma.telefon}`}
     class:list={[
@@ -52,7 +57,7 @@ const linkWhatsapp = `https://wa.me/${firma.whatsapp}`;
     target="_blank"
     rel="noopener"
     class:list={[
-      "inline-flex items-center gap-2 whitespace-nowrap font-semibold text-white transition",
+      "ascuns-pe-pc inline-flex items-center gap-2 whitespace-nowrap font-semibold text-white transition",
       mic
         ? "rounded-lg bg-[#25D366] px-3 py-1.5 hover:bg-[#1ebe5b]"
         : "rounded-xl bg-[#25D366] px-5 py-3 hover:bg-[#1ebe5b]",

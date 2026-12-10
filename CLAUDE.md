@@ -59,6 +59,8 @@
 
 - 10 dec. 2026: **telefonul e din nou pe site, număr nou 0750 821 459**, cu buton WhatsApp lângă el (componenta `src/components/TelefonWhatsapp.astro`; numărul se schimbă doar din `src/lib/firma.js`). Apare în subsol (pe toate paginile), pe pagina Contact, lângă „Solicită ofertă” pe pagina fiecărui produs, în schema.org și în llms. Click pe număr = apel (`tel:+40750821459`, merge pe iPhone, Android etc.); WhatsApp = `https://wa.me/40750821459` (aplicația pe telefon, WhatsApp Desktop sau Web pe PC).
 
+- 10 dec. 2026 (a doua cerere): **pe calculator** (recunoscut după mouse: `(hover: hover) and (pointer: fine)`) ordinea e „e-mail sau 0750 821 459”, **fără WhatsApp**; pe telefon și tabletă rămâne e-mail, telefon + buton WhatsApp. Clasele `.ascuns-pe-pc` și `.doar-pe-pc` sunt în `src/styles/global.css`.
+
 ## Ce mai e de făcut
 - Poze pentru cele 163 de produse din `Desktop/robena-fara-poza/LISTA.txt` (apoi se adaugă pe site).
 - Poză curată pentru „Canapea portabilă de consultație și masaj cu 4 secțiuni” (inactivă până atunci).
