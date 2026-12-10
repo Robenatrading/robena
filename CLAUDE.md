@@ -59,7 +59,7 @@
 
 - 10 dec. 2026: **telefonul e din nou pe site, număr nou 0750 821 459**, cu buton WhatsApp lângă el (componenta `src/components/TelefonWhatsapp.astro`; numărul se schimbă doar din `src/lib/firma.js`). Apare în subsol (pe toate paginile), pe pagina Contact, lângă „Solicită ofertă” pe pagina fiecărui produs, în schema.org și în llms. Click pe număr = apel (`tel:+40750821459`, merge pe iPhone, Android etc.); WhatsApp = `https://wa.me/40750821459` (aplicația pe telefon, WhatsApp Desktop sau Web pe PC).
 
-- 10 dec. 2026 (a doua cerere): **pe calculator** (recunoscut după mouse: `(hover: hover) and (pointer: fine)`) ordinea e „e-mail sau 0750 821 459”, **fără WhatsApp**; pe telefon și tabletă rămâne e-mail, telefon + buton WhatsApp. Clasele `.ascuns-pe-pc` și `.doar-pe-pc` sunt în `src/styles/global.css`.
+- 10 dec. 2026: pe calculator (recunoscut după mouse: `(hover: hover) and (pointer: fine)`) e „e-mail sau 0750 821 459” + buton WhatsApp (WhatsApp a fost scos și apoi pus la loc pe calculator, la cererea lui Robert); pe telefon/tabletă pagina Contact are căsuțe separate. Clasele `.ascuns-pe-pc` și `.doar-pe-pc` sunt în `src/styles/global.css`.
 
 - 10 dec. 2026: **catalog WhatsApp Business** (din WhatsApp Web): 27 de articole = cele 27 de categorii (poză, descriere, link spre categorie, fără preț, țara de origine România — aleasă de Robert). Pozele pătrate sunt în `Desktop/robena-whatsapp-catalog`. Meta a respins din start articolele cu aparatură medicală (Analizoare, Aparatură, Ortopedie, Recuperare) pe motiv de politică comercială; Textile, Sterilizare etc. au fost aprobate. Mesajul de întâmpinare nu se poate pune din WhatsApp Web, doar din aplicația de pe telefon.
 

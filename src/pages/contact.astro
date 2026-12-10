@@ -86,16 +86,17 @@ import { firma } from "../lib/firma.js";
 
     <div class="min-w-0">
       <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">
-        E-mail<span class="doar-pe-pc"> / Telefon</span>
+        E-mail<span class="doar-pe-pc"> / Telefon / WhatsApp</span>
       </p>
 
-      <!-- Pe calculator: e-mail „sau” telefon în aceeași căsuță (fără WhatsApp).
+      <!-- Pe calculator: e-mail „sau” telefon + WhatsApp în aceeași căsuță.
            Pe telefon / tabletă: doar e-mailul aici, telefonul + WhatsApp în căsuța de mai jos. -->
       <p class="mt-1 font-bold text-slate-900">
         <span class="break-all">robena.trading@yahoo.com</span>
         <span class="doar-pe-pc">
-          <span class="mx-2 font-normal text-slate-500">sau</span>
-          <a href={`tel:${firma.telefon}`} class="whitespace-nowrap hover:text-blue-700">{firma.telefonAfisat}</a>
+          <span class="ml-1 align-middle">
+            <TelefonWhatsapp marime="mic" sau />
+          </span>
         </span>
       </p>
     </div>

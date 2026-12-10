@@ -12,8 +12,8 @@
    marime="mare" → butoane mari (pagina Contact, pagina produsului)
    sau           → scrie „sau” înaintea numărului, doar pe calculator
 
-   Pe calculator (cu mouse) butonul WhatsApp NU apare — cerut de
-   Robert; pe telefon și tabletă apare (clasele din global.css).
+   Butonul WhatsApp apare peste tot (calculator, telefon, tabletă) —
+   pus la loc și pe calculator la cererea lui Robert (10 dec. 2026).
    ========================================================= */
 import { firma } from "../lib/firma.js";
 
@@ -57,7 +57,7 @@ const linkWhatsapp = `https://wa.me/${firma.whatsapp}`;
     target="_blank"
     rel="noopener"
     class:list={[
-      "ascuns-pe-pc inline-flex items-center gap-2 whitespace-nowrap font-semibold text-white transition",
+      "inline-flex items-center gap-2 whitespace-nowrap font-semibold text-white transition",
       mic
         ? "rounded-lg bg-[#25D366] px-3 py-1.5 hover:bg-[#1ebe5b]"
         : "rounded-xl bg-[#25D366] px-5 py-3 hover:bg-[#1ebe5b]",
